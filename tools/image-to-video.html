@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image to Video Maker — Turn Photos into a Video Slideshow Free | ConvertZippy</title>
+<meta name="description" content="Turn your photos into a video slideshow online for free. Add images, choose how long each one shows, and download a video — all in your browser, nothing uploaded.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/video-tools.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Video Tools</a><span class="sep">›</span><span class="current">Image to Video</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>Image to Video Maker</h1>
+    <p class="tool-tagline">Turn a set of photos into a simple video slideshow. Add your images in order, pick how long each one stays on screen, and download the video — free, with no sign-up.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your photos here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose Photos</label>
+      <input type="file" id="toolFileInput" accept="image/*" multiple hidden>
+      <p class="drop-note">JPG, PNG, WebP and most other image files. Photos appear in the order you add them.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+    <p class="add-more" id="addMoreWrap" style="display:none;">
+      <label class="btn-secondary" for="toolFileInput">+ Add more photos</label>
+    </p>
+
+    <div class="settings">
+      <h2>Settings</h2>
+      <div class="setting-row">
+        <div class="setting">
+          <label for="secPerImg">Seconds per photo</label>
+          <select id="secPerImg">
+            <option value="1">1 second</option>
+            <option value="2" selected>2 seconds</option>
+            <option value="3">3 seconds</option>
+            <option value="5">5 seconds</option>
+          </select>
+        </div>
+        <div class="setting">
+          <label for="vidSize">Video height</label>
+          <select id="vidSize">
+            <option value="480">480p — small file</option>
+            <option value="720" selected>720p HD</option>
+            <option value="1080">1080p Full HD</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Make Video</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download Video</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your files are never uploaded to a server — they stay on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to make a video from images</h2>
+    <ol class="how-steps">
+      <li><strong>Add your photos</strong> — click "Choose Photos" or drag and drop them. Add more any time with "+ Add more photos".</li>
+      <li><strong>Pick the timing</strong> — choose how many seconds each photo stays on screen, and the video height.</li>
+      <li><strong>Click "Make Video"</strong> — the slideshow is recorded in real time (6 photos × 2 seconds = a 12-second video, and 12 seconds of recording).</li>
+      <li><strong>Download your video</strong> — a WebM file that plays in modern browsers and apps.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>A simple slideshow video, made on your device</h2>
+    <p>A photo slideshow video is the quickest way to share a set of pictures as one file — a birthday recap, a product listing, before-and-after shots, or photos for a status update. This tool shows each of your photos full-screen for the seconds you choose and records the result as a video, entirely in your browser. Your photos are never uploaded.</p>
+    <p>Because the video is recorded by your browser itself, the output is a <strong>WebM</strong> file — the format browsers record natively. It plays in Chrome, Edge, Firefox and on Android, and in most modern apps. If a particular app or site insists on MP4, run the downloaded video through our MP4 Converter afterwards — that also happens in your browser.</p>
+    <h3>Tips for a better slideshow</h3>
+    <ul>
+      <li><strong>Order matters:</strong> photos play in the order you added them. Remove and re-add to change the order.</li>
+      <li><strong>2 seconds per photo</strong> feels natural for most slideshows; use 1 second for a fast montage.</li>
+      <li><strong>Mixed photo shapes are fine:</strong> portrait photos are centred on a black background, never stretched.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>Image to Video — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this image to video maker free?</h3>
+      <p>Yes, completely free — no sign-up and no watermark on your video.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my photos uploaded to your server?</h3>
+      <p>No. The video is recorded inside your browser, on your own device.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why does making the video take as long as the video itself?</h3>
+      <p>Your browser records the slideshow in real time — a 12-second slideshow takes about 12 seconds to record. That is the trade-off for never uploading your photos.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What format is the downloaded video?</h3>
+      <p>WebM, the format browsers record natively. It plays in modern browsers and on Android. If you need MP4, convert it with our MP4 Converter tool — also free and in-browser.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I add music?</h3>
+      <p>Not in this tool — it keeps things simple. You can add the MP3 afterwards in any video editor, or extract audio with our Video to MP3 tools.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="mp4-converter.html"><h3>MP4 Converter</h3><p>Convert video to MP4</p></a>
+      <a class="tool-card" href="image-to-gif.html"><h3>Image to GIF</h3><p>GIF from images</p></a>
+      <a class="tool-card" href="video-compressor.html"><h3>Video Compressor</h3><p>Shrink video size</p></a>
+      <a class="tool-card" href="video-to-image.html"><h3>Video to Image</h3><p>Capture video frames</p></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/image-to-video.js"></script>
+</body>
+</html>

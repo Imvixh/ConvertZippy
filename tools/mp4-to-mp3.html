@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP4 to MP3 Converter — Extract Audio from MP4 Free | ConvertZippy</title>
+<meta name="description" content="Convert MP4 videos to MP3 audio online for free — extract the song or sound from any MP4 right in your browser. No upload, no sign-up.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/video-tools.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Audio Tools</a><span class="sep">›</span><span class="current">MP4 to MP3</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>MP4 to MP3 Converter</h1>
+    <p class="tool-tagline">Pull the audio out of any MP4 video and save it as an MP3. The video stays behind — you download just the sound. Free, no sign-up, no upload.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your MP4 video here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose MP4 Video</label>
+      <input type="file" id="toolFileInput" accept="video/*" hidden>
+      <p class="drop-note">MP4 videos (other video formats work too). One video at a time.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="settings">
+      <h2>Settings</h2>
+      <div class="setting-row">
+        <div class="setting">
+          <label for="bitrateSel">MP3 quality (bitrate)</label>
+          <select id="bitrateSel">
+            <option value="128">128 kbps — smaller file</option>
+            <option value="192" selected>192 kbps — balanced</option>
+            <option value="320">320 kbps — best quality</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Convert to MP3</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download MP3</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <p class="progress-text" id="progressText"></p>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your files are never uploaded to a server — they stay on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert MP4 to MP3</h2>
+    <ol class="how-steps">
+      <li><strong>Add your MP4 video</strong> — click "Choose MP4 Video" or drag and drop it into the box.</li>
+      <li><strong>Pick the MP3 quality</strong> — 192 kbps suits most music and speech.</li>
+      <li><strong>Click "Convert to MP3"</strong> — the first time, the audio engine loads in your browser (about 30 MB, only once). Only the audio is processed, so this is usually quick.</li>
+      <li><strong>Download your MP3</strong> — just the sound, ready to play anywhere.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>When you only need the sound</h2>
+    <p>Plenty of videos are really about their audio — a song, a podcast recorded on video, a lecture, an interview, a funny clip's sound. Keeping the whole video just for its sound wastes storage and battery, and most music players will not touch a video file. Extracting the audio as MP3 gives you a small file that plays everywhere.</p>
+    <p>Only the audio track is converted; the picture is discarded, which is why this is much faster than converting a whole video. And like every ConvertZippy tool, it runs on your own device — your video is never uploaded.</p>
+    <h3>Good to know</h3>
+    <ul>
+      <li><strong>The MP3 cannot sound better than the video's audio.</strong> If the MP4's sound was low quality, the MP3 keeps that quality — pick 192 kbps and you lose nothing more.</li>
+      <li><strong>No audio in the video?</strong> Then there is nothing to extract, and the tool will say the file could not be processed.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>MP4 to MP3 — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this MP4 to MP3 converter free?</h3>
+      <p>Yes, completely free — no sign-up and no limit on normal use.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is my video uploaded to your server?</h3>
+      <p>No. The audio is extracted inside your browser, on your own device.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will the MP3 keep the video's quality?</h3>
+      <p>The MP3 is made from the video's own audio track, so it sounds the same. Choosing 192 kbps or above avoids any extra loss.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I use other video formats, not just MP4?</h3>
+      <p>Yes — MOV, WebM, MKV and most other videos work here too. For a dedicated page, see Video to MP3.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How long does it take?</h3>
+      <p>Usually seconds to a minute — only the audio is processed, not the picture. The very first conversion also loads the audio engine (about 30 MB, once).</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="video-to-mp3.html"><h3>Video to MP3</h3><p>Audio from any video</p></a>
+      <a class="tool-card" href="mp4-to-mp3.html"><h3>MP4 to MP3</h3><p>Audio from MP4</p></a>
+      <a class="tool-card" href="mp3-converter.html"><h3>MP3 Converter</h3><p>Any audio to MP3</p></a>
+      <a class="tool-card" href="video-compressor.html"><h3>Video Compressor</h3><p>Shrink video size</p></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/util.js"></script>
+<script>
+window.CZ_FFMPEG_TOOL = {
+  acceptKind: 'video', iconText: 'AUDIO',
+  kindError: 'Please choose a video file (MP4, MOV, WebM...).',
+  noFileMsg: 'Please add a video first.',
+  outputExt: 'mp3', outputMime: 'audio/mpeg', outputSuffix: '',
+  buildAttempts: function (read) {
+    return [['-i', '{IN}', '-vn', '-codec:a', 'libmp3lame', '-b:a', read('bitrateSel') + 'k', '{OUT}']];
+  }
+};
+</script>
+<script src="../js/video-engine.js"></script>
+</body>
+</html>

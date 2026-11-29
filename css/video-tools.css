@@ -1,0 +1,13 @@
+/* ConvertZippy — Video & Audio tools (Batch 2) shared styles */
+
+/* File row icon (video/audio files have no thumbnail) */
+.file-icon{flex:none;width:52px;height:52px;border-radius:8px;background:#FFF3E8;border:1px solid var(--primary);color:var(--primary);font-size:10px;font-weight:800;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;}
+
+/* Progress bar (ffmpeg processing) */
+.progress-wrap{margin-top:14px;}
+.progress-bar{height:10px;border-radius:6px;background:#EFEFEA;overflow:hidden;}
+.progress-fill{height:100%;width:0%;background:var(--primary);border-radius:6px;transition:width .2s ease;}
+.progress-text{font-size:13px;color:var(--heading);margin:6px 0 0;font-weight:600;}
+
+/* Hidden working video element (Video to Image) */
+.work-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}

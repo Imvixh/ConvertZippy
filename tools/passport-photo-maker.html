@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passport Photo Maker — Passport Size Photo Online Free | ConvertZippy</title>
+<meta name="description" content="Make passport-size photos online for free — 30 country sizes including India, USA, UK, Schengen, Canada, China, Japan, Australia and more. Download a print-ready sheet with exactly the copies you choose. Your photo is processed in your browser — nothing is uploaded.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<link rel="stylesheet" href="../css/passport-photo.css?v=2">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Image Tools</a><span class="sep">›</span><span class="current">Passport Photo Maker</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>Passport Photo Maker</h1>
+    <p class="tool-tagline">Turn a normal photo into a print-ready sheet of passport-size photos. Pick your country size from 30 countries, adjust the crop, and download a sheet with exactly your copies — free, with no sign-up.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your photo here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose Photo</label>
+      <input type="file" id="toolFileInput" accept="image/*" hidden>
+      <p class="drop-note">One photo. A clear, front-facing photo against a plain, light background works best.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="crop-area" id="cropArea">
+      <img id="cropImage" alt="Your photo — drag and zoom to position your face inside the frame">
+      <p class="crop-hint">Drag the photo to move it, and use the corners or your mouse wheel / pinch to zoom. Keep your head and shoulders inside the frame, with a little space above the head.</p>
+    </div>
+
+    <div class="settings">
+      <h2>Photo Settings</h2>
+      <div class="setting-row">
+        <div class="setting">
+          <label for="presetSelect">Country / size</label>
+          <select id="presetSelect">
+            <option value="india3545" selected>India — 35 × 45 mm</option>
+            <option value="india2x2">India (Passport) — 2 × 2 inch</option>
+            <option value="usa2x2">USA — 2 × 2 inch</option>
+            <option value="uk3545">UK — 35 × 45 mm</option>
+            <option value="schengen3545">Schengen Visa (Europe) — 35 × 45 mm</option>
+            <option value="germany3545">Germany — 35 × 45 mm</option>
+            <option value="france3545">France — 35 × 45 mm</option>
+            <option value="italy3545">Italy — 35 × 45 mm</option>
+            <option value="netherlands3545">Netherlands — 35 × 45 mm</option>
+            <option value="ireland3545">Ireland — 35 × 45 mm</option>
+            <option value="spain2632">Spain — 26 × 32 mm</option>
+            <option value="australia3545">Australia — 35 × 45 mm</option>
+            <option value="newzealand3545">New Zealand — 35 × 45 mm</option>
+            <option value="japan3545">Japan — 35 × 45 mm</option>
+            <option value="japanvisa4545">Japan (Visa) — 45 × 45 mm</option>
+            <option value="southkorea3545">South Korea — 35 × 45 mm</option>
+            <option value="china3348">China — 33 × 48 mm</option>
+            <option value="canada5070">Canada (Passport) — 50 × 70 mm</option>
+            <option value="canada3545">Canada (Visa) — 35 × 45 mm</option>
+            <option value="singapore3545">Singapore — 35 × 45 mm</option>
+            <option value="malaysia3550">Malaysia — 35 × 50 mm</option>
+            <option value="hongkong4050">Hong Kong — 40 × 50 mm</option>
+            <option value="pakistan3545">Pakistan — 35 × 45 mm</option>
+            <option value="srilanka3545">Sri Lanka — 35 × 45 mm</option>
+            <option value="uae4355">UAE (Visa) — 43 × 55 mm</option>
+            <option value="turkey5060">Turkey — 50 × 60 mm</option>
+            <option value="brazil5070">Brazil — 50 × 70 mm</option>
+            <option value="vietnam4060">Vietnam — 40 × 60 mm</option>
+            <option value="southafrica3545">South Africa — 35 × 45 mm</option>
+            <option value="taiwan3545">Taiwan — 35 × 45 mm</option>
+          </select>
+          <p class="setting-note">The exact photo size your application asks for. Most countries use 35 × 45 mm; India (passport) and the USA use 2 × 2 inch, Canada (passport) uses 50 × 70 mm and China uses 33 × 48 mm. Changing this adjusts the crop frame.</p>
+        </div>
+        <div class="setting">
+          <label for="copiesSelect">Copies on the sheet</label>
+          <select id="copiesSelect">
+            <option value="4" selected>4 copies</option>
+            <option value="6">6 copies</option>
+            <option value="8">8 copies</option>
+            <option value="12">12 copies</option>
+          </select>
+          <p class="setting-note">You always get exactly the copies you pick. If they do not fit on a 4×6 inch sheet, a bigger A4 sheet is used automatically — the result line tells you which sheet you got.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Make Photo</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download Photo Sheet</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your photo is never uploaded to a server — it stays on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to make a passport-size photo</h2>
+    <ol class="how-steps">
+      <li><strong>Add your photo</strong> — click "Choose Photo" or drag and drop it into the box. A front-facing photo on a plain background works best.</li>
+      <li><strong>Pick your country size</strong> — the crop frame adjusts to the exact size, like 35 × 45 mm or 2 × 2 inch.</li>
+      <li><strong>Adjust the crop</strong> — drag and zoom so your face sits in the middle of the frame, head and shoulders visible.</li>
+      <li><strong>Click "Make Photo" and download</strong> — you get a sheet with all your copies (4×6 inch, or A4 when more room is needed), ready to print and cut.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>How to print your passport photo sheet</h2>
+    <p>Your download is a photo sheet at 300 DPI — normally 4×6 inch, the size any photo studio prints every day. If you picked many copies or a big photo size, the sheet is A4 instead, so that <strong>every copy you selected fits</strong>; the result line always tells you which sheet you got. Print it on paper of that same size at <strong>100% scale</strong> (also called "actual size"). This part matters: if the printer or shop stretches the sheet to "fit to page", the photos will come out the wrong size and can be rejected. At home, pick the matching paper size in the print dialog and turn off any fit-to-page option. At a studio or print shop, just hand over the file and ask for a print of that sheet size without resizing.</p>
+    <p>Once printed, let the sheet dry for a minute, then cut along the edges of each photo with scissors or a paper cutter, using the gaps between the copies as your guide. Cut just inside the edges so no white border is left on the finished photo.</p>
+    <h3>Passport photo sizes by country</h3>
+    <ul>
+      <li><strong>India — 35 × 45 mm:</strong> the size most Indian ID forms, exam applications and visa forms ask for.</li>
+      <li><strong>India — 2 × 2 inch (51 × 51 mm):</strong> the official size for Indian passport applications.</li>
+      <li><strong>USA — 2 × 2 inch (51 × 51 mm):</strong> the standard for US passport and visa photos.</li>
+      <li><strong>UK — 35 × 45 mm:</strong> the standard size for UK passport photos.</li>
+      <li><strong>35 × 45 mm countries:</strong> the Schengen area (Germany, France, Italy, Netherlands and more), Ireland, Australia, New Zealand, Japan, South Korea, Singapore, Pakistan, Sri Lanka, South Africa, Taiwan and Canada (visa) all use this same size.</li>
+      <li><strong>Canada (passport) — 50 × 70 mm:</strong> the largest common passport photo size. Brazil uses the same size.</li>
+      <li><strong>China — 33 × 48 mm:</strong> the standard for Chinese passport and visa photos.</li>
+      <li><strong>Other sizes:</strong> Spain 26 × 32 mm, Malaysia 35 × 50 mm, Hong Kong 40 × 50 mm, UAE (visa) 43 × 55 mm, Japan (visa) 45 × 45 mm, Turkey 50 × 60 mm and Vietnam 40 × 60 mm are all in the list above.</li>
+    </ul>
+    <h3>Tips for a photo that gets accepted</h3>
+    <p>Stand facing the camera with a plain, light-coloured wall behind you and even light on your face — daylight from a window works well. Keep a neutral expression, both eyes open, and no sunglasses or cap. Leave a little space above your head in the crop and keep your shoulders in the frame; most rejections happen because of shadows, a busy background, or a face that is cropped too tightly.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Passport Photo Maker — common questions</h2>
+    <div class="faq-item">
+      <h3>What size is a passport photo in India?</h3>
+      <p>Indian passport applications ask for 2 × 2 inch (51 × 51 mm). Most other Indian ID forms, exams and visa applications use 35 × 45 mm. Both sizes are available in this tool — check which one your form asks for.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What size is a US passport photo?</h3>
+      <p>2 × 2 inch (51 × 51 mm). The same size is used for US visa photos. Pick "USA — 2 × 2 inch" in the settings and the crop frame is set exactly.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What size is a UK passport photo?</h3>
+      <p>35 × 45 mm. Pick "UK — 35 × 45 mm" in the settings. Printed photos must be on photo paper and cut to exactly this size, which is why printing the sheet at 100% scale matters.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I print the photo sheet?</h3>
+      <p>Print the downloaded sheet at 100% scale (actual size) on paper of the same size as the sheet — 4×6 inch photo paper, or A4 when the result line says the sheet is A4 — at home, or at any photo studio or print shop. Then cut along the edges of each photo. Do not use "fit to page", as that changes the photo size.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I picked 8 copies — will I really get all 8?</h3>
+      <p>Yes. The sheet always contains exactly the number of copies you selected. If they cannot all fit on a 4×6 inch sheet at your photo size, an A4 sheet is used automatically, and the result line tells you which sheet was made.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is my photo uploaded to a server?</h3>
+      <p>No. Everything happens inside your browser, on your own device. Your photo never leaves your phone or computer — especially important for a personal photo like this.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="crop-image.html"><h3>Crop Image</h3><p>Crop any photo freely</p></a>
+      <a class="tool-card" href="image-resizer.html"><h3>Image Resizer</h3><p>Resize in pixels</p></a>
+      <a class="tool-card" href="image-compressor.html"><h3>Image Compressor</h3><p>Reduce image size</p></a>
+      <a class="tool-card" href="image-to-pdf.html"><h3>Image to PDF</h3><p>JPG, PNG to PDF</p></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+<script src="../js/passport-photo.js?v=2"></script>
+</body>
+</html>
