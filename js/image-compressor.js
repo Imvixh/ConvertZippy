@@ -10,6 +10,10 @@
   var qualityRange = document.getElementById('qualityRange');
   var qualityValue = document.getElementById('qualityValue');
   var outFormat = document.getElementById('outFormat');
+  var livePreview = document.getElementById('livePreview');
+  var liveRows = document.getElementById('liveRows');
+  var liveTotal = document.getElementById('liveTotal');
+  var targetKB = 100; // default target — user "I need my photo under X KB" buttons se badal sakta hai
   var files = []; // {file, url, resultBlob, resultUrl, resultName, row refs}
 
   var EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
@@ -79,6 +83,7 @@
     });
     listEl.classList.toggle('show', files.length > 0);
     addMoreWrap.style.display = files.length > 0 ? 'block' : 'none';
+    renderLivePanel();
   }
 
   function showResult(item) {
@@ -99,7 +104,82 @@
     item.dlEl.href = item.resultUrl;
     item.dlEl.setAttribute('download', item.resultName);
     item.dlEl.style.display = '';
+    renderLivePanel();
   }
+
+  /* Bada LIVE preview panel: slider ghumte hi har photo ka naya KB size
+     yahan turant dikhta hai — chhoti file-row line pe depend nahi hai. */
+  function renderLivePanel() {
+    if (!livePreview) return;
+    if (files.length === 0) { livePreview.hidden = true; return; }
+    livePreview.hidden = false;
+    liveRows.innerHTML = '';
+    var totalOrig = 0, totalNew = 0, ready = 0;
+    files.forEach(function (item) {
+      totalOrig += item.file.size;
+      var row = document.createElement('div');
+      row.className = 'live-row';
+      var name = document.createElement('span');
+      name.className = 'live-name';
+      name.textContent = item.file.name;
+      row.appendChild(name);
+      var sizes = document.createElement('span');
+      sizes.className = 'live-sizes';
+      if (item.resultBlob) {
+        ready++;
+        totalNew += item.resultBlob.size;
+        sizes.appendChild(document.createTextNode(fmtSize(item.file.size) + ' → '));
+        var now = document.createElement('span');
+        now.className = 'live-new';
+        now.textContent = fmtSize(item.resultBlob.size);
+        sizes.appendChild(now);
+        row.appendChild(sizes);
+        if (item.resultBlob.size < item.file.size) {
+          var pct = document.createElement('span');
+          pct.className = 'live-pct';
+          pct.textContent = Math.round((1 - item.resultBlob.size / item.file.size) * 100) + '% smaller';
+          row.appendChild(pct);
+        }
+        if (targetKB) {
+          var badge = document.createElement('span');
+          if (item.resultBlob.size <= targetKB * 1024) {
+            badge.className = 'live-badge ok';
+            badge.textContent = '✓ Under ' + targetKB + ' KB — ready';
+          } else {
+            badge.className = 'live-badge over';
+            badge.textContent = 'Above ' + targetKB + ' KB — drag quality lower';
+          }
+          row.appendChild(badge);
+        }
+      } else {
+        sizes.textContent = fmtSize(item.file.size) + ' → …';
+        row.appendChild(sizes);
+        var wait = document.createElement('span');
+        wait.className = 'live-wait';
+        wait.textContent = item.error ? 'Could not read this image' : 'Calculating new size…';
+        row.appendChild(wait);
+      }
+      liveRows.appendChild(row);
+    });
+    if (ready > 0 && ready === files.length) {
+      liveTotal.textContent = 'Total: ' + fmtSize(totalOrig) + ' → ' + fmtSize(totalNew) + ' at ' + qualityRange.value + '% quality. Happy with the size? Download below.';
+    } else if (ready > 0) {
+      liveTotal.textContent = 'Updating sizes…';
+    } else {
+      liveTotal.textContent = 'Calculating new sizes…';
+    }
+  }
+
+  document.querySelectorAll('.target-btn').forEach(function (btn) {
+    if (btn.getAttribute('data-kb') === String(targetKB)) btn.classList.add('active');
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.target-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var v = btn.getAttribute('data-kb');
+      targetKB = v ? parseInt(v, 10) : null;
+      renderLivePanel();
+    });
+  });
 
   function refreshDownloadBtn() {
     var any = files.some(function (f) { return !!f.resultBlob; });

@@ -13,3 +13,22 @@
 .file-size .save-good{color:#2E7D32;font-weight:700;}
 .file-size .save-bad{color:#B3261E;font-weight:700;}
 .file-size .save-error{color:#B3261E;}
+
+/* BIG live size preview panel — slider ghumate hi yahin bada-bada KB size dikhta hai */
+.live-preview{margin:22px 0 6px;padding:18px;border:2px solid var(--primary);border-radius:10px;background:#FFF7F0;}
+.live-preview .live-title{font-size:20px;margin:0 0 6px;color:var(--heading);}
+.live-preview .live-hint{font-size:14px;margin:0 0 14px;color:var(--text,#555);max-width:640px;}
+.target-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.target-label{font-size:14px;font-weight:700;color:var(--heading);}
+.target-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.live-rows{display:flex;flex-direction:column;gap:8px;}
+.live-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+.live-row .live-name{font-weight:700;font-size:14px;color:var(--heading);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.live-row .live-sizes{font-size:17px;font-weight:700;color:var(--heading);}
+.live-row .live-sizes .live-new{color:var(--primary);}
+.live-row .live-pct{font-size:13px;font-weight:700;color:#2E7D32;}
+.live-row .live-badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.live-row .live-badge.ok{background:#E6F4EA;color:#2E7D32;}
+.live-row .live-badge.over{background:#FDECEA;color:#B3261E;}
+.live-row .live-wait{font-size:13px;color:#888;}
+.live-total{font-size:15px;font-weight:700;color:var(--heading);margin:12px 0 0;}
