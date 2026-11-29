@@ -43,7 +43,16 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
 - **Advanced Settings:** khulta-band hota (collapsible) panel; har setting ke neeche chhoti grey explanation.
 - **FAQ:** simple accordion (+ / −), ek baar mein ek jawab khulta hai.
 - **Breadcrumb:** Home > Tool Name, chhota grey text, hover pe orange.
-- **Footer:** charcoal background, 8 category columns (Video, Audio, Image, Document & Ebook, Archive & Time, Unit, Web Apps + compulsory links), neeche bottom bar: About, Contact, Privacy, Terms, copyright.
+- **Footer (ENLARGED — user 2026-11-29, uske bheje FreeConvert footer image jaisa full-detail wala):** charcoal background, upar logo + ek line ka short intro, phir saari categories ke alag columns, har column mein us category ke tools ke naam links ke roop mein (sirf headings nahi — pura detail):
+  - **Video Converter:** MP4 Converter · Video to GIF · MOV to MP4 · Video Compressor · Video to Image · Image to Video
+  - **Audio Converter:** MP3 Converter · MP4 to MP3 · Video to MP3
+  - **Image Converter:** JPG to PDF · PDF to JPG · HEIC to JPG · Image to PDF · Image Compressor · Image to GIF · GIF to Image
+  - **Document & Ebook:** PDF to Word · EPUB to PDF · EPUB to MOBI · Document Converter · PDF to Image · Image to PDF
+  - **Archive & Time:** RAR to Zip · Archive Converter · PST to EST · CST to EST
+  - **Unit Converter:** Lbs to Kg · Kg to Lbs · Feet to Meters
+  - **Web Apps:** Collage Maker · Image Resizer · Crop Image · Color Picker · Passport Photo Maker
+  - **Company:** About Us · Contact · Privacy Policy · Terms of Service
+  Neeche bottom bar: © convertzippy.com + "Files are processed in your browser — nothing is uploaded." Mobile pe columns ek ke neeche ek stack honge. Footer har page pe same rahega.
 
 ## 6. Hover & Motion (simple, koi fancy effect nahi)
 - **Nav hover:** menu text orange ho jata hai, neeche 2px solid orange line slide karke aati hai, aur mega-menu **simple slide-down** (~200ms) se khulta hai.
@@ -51,12 +60,20 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
 - Card hover: border orange (upar Section 4).
 - Iske alawa koi animation, parallax ya floating effect nahi rakhenge — site tez aur seedhi lagegi.
 
-## 7. Ad Spaces (design mein pehle se reserved)
+## 7. Ad Spaces (design mein pehle se reserved — AdSense-safe rules, user 2026-11-29)
 Fixed size ki jagah pehle se chhodi jayegi taaki baad mein ads lagne pe layout hile nahi:
 - Header ke neeche: Leaderboard (desktop 728×90 / mobile 320×100)
 - Guide content ke beech: In-content slot
 - Desktop tool pages pe: Sidebar 300×250
 **Ad units sirf AdSense approval ke baad lagenge.**
+
+Future mein AdSense se koi issue na ho, iske liye ye rules har page pe compulsory hain:
+- **Accidental-click safety:** Ad slot aur tool ke buttons (Choose Files / Convert / Download) ke beech kam se kam 24px ka clear gap hoga. Ad kabhi upload box ke andar, uske just upar, ya Download button ke paas nahi lagega.
+- **No deception:** Ad slot ke upar chhota "Advertisement" label hoga. Koi bhi ad Download/Convert button jaisa dikhne wala nahi rakha jayega; site ke apne buttons sirf orange primary style mein honge, ads se alag saaf pehchan ke saath.
+- **Content first:** Har page pe pehle asli content hoga — tool + guide + how-it-works + FAQ. Sirf tool grid wala khaali (thin) page nahi banega, taaki "low value content" rejection na aaye. Ek page pe homepage max 2-3 aur tool page max 3 ad slots; ads kabhi content se zyada nahi honge.
+- **No intrusive formats:** Khud ke banaye popup/interstitial/full-screen ad overlay nahi honge. Sticky ad aisa nahi jo content ya buttons ko dhake.
+- **Empty pages pe ads nahi:** 404, sirf-download, ya bina content wale pages pe koi ad slot nahi hoga.
+- **Layout stable:** Har slot ka size pehle se fixed/reserved rahega, ad load hone pe page hilega (shift) nahi.
 
 ## 8. Responsive Rules
 - **Mobile first:** pehle mobile design perfect, phir desktop.
