@@ -56,6 +56,12 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
 
 ## 6. Hover & Motion (simple, koi fancy effect nahi)
 - **Nav hover:** menu text orange ho jata hai, neeche 2px solid orange line slide karke aati hai, aur mega-menu **simple slide-down** (~200ms) se khulta hai.
+- **Nav dropdown / mega-menu (user 2026-11-29, FreeConvert jaisa behaviour — lekin apna design/content):** Header ke har item — **PDF Tools · Image Tools · Video Tools · More Tools** — pe mouse le jaate hi (desktop hover; mobile pe tap) neeche ek panel khulega jisme **usi category ke saare tools** list mein dikhenge:
+  - PDF Tools → Image to PDF, PDF to Image, PDF to Word, Compress PDF, Merge PDF, Split PDF (jo tools live hain wahi dikhenge)
+  - Image Tools → Image Compressor, Image Resizer, Image to PDF, PDF to Image, HEIC to JPG, Image to GIF, GIF to Image, Crop Image, Passport Photo Maker
+  - Video Tools → Video Compressor, Video to GIF, Video to Image, Image to Video, MP4 Converter, MOV to MP4
+  - More Tools → Audio Converter, MP3 Converter, EPUB to PDF, RAR to Zip, Unit Converter, Collage Maker, Color Picker
+  Panel white background, 1px light border, flat category icons ke saath; mouse item se hat te hi panel band. Panel mein koi ad nahi hoga (AdSense-safe §7).
 - Button hover: orange ek shade gehra (`#D15E12`), koi bada animation nahi.
 - Card hover: border orange (upar Section 4).
 - Iske alawa koi animation, parallax ya floating effect nahi rakhenge — site tez aur seedhi lagegi.
