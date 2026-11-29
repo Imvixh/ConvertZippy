@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Word — Convert PDF to DOCX Online Free | ConvertZippy</title>
+<meta name="description" content="Convert a PDF to an editable Word (.docx) file online for free. The text of every page is extracted and rebuilt as a real Word document in your browser. No upload, no sign-up.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/batch3.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">PDF Tools</a><span class="sep">›</span><span class="current">PDF to Word</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>PDF to Word</h1>
+    <p class="tool-tagline">Turn a PDF into an editable Word document. The text from every page is extracted and rebuilt as a real .docx file you can open in Word, Google Docs or LibreOffice — free, with no sign-up.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your file here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose PDF</label>
+      <input type="file" id="toolFileInput" accept=".pdf,application/pdf" hidden>
+      <p class="drop-note">PDF files only — one file at a time.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Convert to Word</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download Word File</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your files are never uploaded to a server — they stay on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert PDF to Word</h2>
+    <ol class="how-steps">
+      <li><strong>Add your PDF</strong> — click "Choose PDF" or drag and drop it into the box.</li>
+      <li><strong>Click "Convert to Word"</strong> — the text of each page is read and rebuilt as Word paragraphs, with a page break between pages.</li>
+      <li><strong>Download the .docx file</strong> — open it in Microsoft Word, Google Docs or LibreOffice and edit it like any document.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>What this conversion does — honestly</h2>
+    <p>This tool extracts the <strong>text</strong> of your PDF and rebuilds it as a genuine Word document: paragraphs in reading order, with the pages separated by page breaks. That is exactly what you want when the goal is to edit the words — fixing a paragraph in a report, reusing text from a paper, or updating an old document whose source file is lost.</p>
+    <p>Be aware of the limits, because every free converter has them: this is a <strong>text-based conversion</strong>. Complex layouts — multi-column pages, tables, text boxes, headers and footers — are not preserved as layout; the text comes out as plain flowing paragraphs. Images inside the PDF are not carried into the Word file. And a scanned PDF (a picture of a page, with no real text inside) has no text to extract — those files need OCR software, which this tool does not do; the tool will tell you honestly if it finds no text.</p>
+    <h3>Tips for the best result</h3>
+    <ul>
+      <li><strong>Works best with text PDFs</strong> — documents originally saved from Word, Google Docs or similar apps.</li>
+      <li><strong>Check the first page</strong> after converting; if the text reads in the wrong order on a complex page, that page was probably laid out in columns.</li>
+      <li><strong>Need the pages as pictures instead?</strong> Use our PDF to Image tool to get each page as an image file.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>PDF to Word — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this PDF to Word converter free?</h3>
+      <p>Yes, completely free — no sign-up, no watermark, and no limit on normal use.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is my PDF uploaded to a server?</h3>
+      <p>No. The text extraction and the Word file are both made inside your browser, on your own device. Your PDF never leaves your phone or computer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will the Word file look exactly like the PDF?</h3>
+      <p>The text and paragraph order are preserved, but the visual layout is not — columns, tables, images and styling do not carry over. This tool is for getting editable text, not for cloning the design.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why did I get an empty or nearly empty document?</h3>
+      <p>Your PDF is probably a scan — a picture of text rather than real text. Scanned PDFs need OCR (text recognition) before they can be converted.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which programs can open the .docx file?</h3>
+      <p>Microsoft Word, Google Docs, LibreOffice Writer, Apple Pages and most other word processors open .docx files.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="merge-pdf.html"><h3>Merge PDF</h3><p>Combine PDFs into one</p></a>
+      <a class="tool-card" href="split-pdf.html"><h3>Split PDF</h3><p>Extract pages or ranges</p></a>
+      <a class="tool-card" href="pdf-to-image.html"><h3>PDF to Image</h3><p>PDF pages as images</p></a>
+      <a class="tool-card" href="document-converter.html"><h3>Document Converter</h3><p>TXT, Markdown and HTML</p></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="../js/pdf-to-word.js"></script>
+</body>
+</html>

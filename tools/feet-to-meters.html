@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feet to Meters Converter — ft to m, with Feet + Inches | ConvertZippy</title>
+<meta name="description" content="Convert feet to meters instantly with the exact factor 1 ft = 0.3048 m. Supports feet + inches input (like 5 ft 9 in) and converts back too. Free, no sign-up.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/batch3.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Unit Tools</a><span class="sep">›</span><span class="current">Feet to Meters</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>Feet to Meters Converter</h1>
+    <p class="tool-tagline">Convert feet to meters instantly — including feet + inches, like 5 ft 9 in. Uses the exact factor 1 ft = 0.3048 m.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="settings" style="margin-top:0;border-top:none;padding-top:0;">
+      <div class="setting-row">
+        <div class="setting">
+          <label for="valA">Feet (ft)</label>
+          <input type="number" id="valA" inputmode="decimal" step="any">
+        </div>
+        <div class="setting">
+          <label for="valB">Meters (m)</label>
+          <input type="number" id="valB" inputmode="decimal" step="any">
+        </div>
+        <div class="setting">
+          <label for="modeSel">Feet input</label>
+          <select id="modeSel">
+            <option value="decimal" selected>Feet only (e.g. 5.75)</option>
+            <option value="ftin">Feet + inches (e.g. 5 ft 9 in)</option>
+          </select>
+        </div>
+        <div class="setting" id="inchesWrap" hidden>
+          <label for="valInches">Inches (in)</label>
+          <input type="number" id="valInches" inputmode="decimal" step="any">
+        </div>
+      </div>
+      <div class="chip-row" id="chipRow"></div>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Nothing you enter is uploaded to a server.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert feet to meters</h2>
+    <ol class="how-steps">
+      <li><strong>Type the feet</strong> in the left box — the meters appear instantly as you type.</li>
+      <li><strong>For a height like 5 ft 9 in</strong>, switch "Feet input" to "Feet + inches" and fill both boxes.</li>
+      <li><strong>Or type meters</strong> in the right box to convert the other way — in feet + inches mode the result is split for you.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>Feet, inches and meters</h2>
+    <p>Height and length in the US are usually given in feet and inches, while most of the world uses meters and centimetres. The exact conversion is <strong>1 ft = 0.3048 m</strong>, and 1 foot is made of 12 inches — so 5 ft 9 in means 5.75 feet, which is 1.7526 m. This converter handles both styles: type a decimal number of feet, or switch to "Feet + inches" mode and enter the two parts separately. Converting back from meters splits the result into feet and inches for you in that mode.</p>
+    <p>Common uses: filling a height on a form from another country, checking room or furniture dimensions, construction measurements, and screen or TV sizes quoted in the other system.</p>
+    <h3>Feet to meters conversion table</h3>
+    <table class="conv-table">
+      <thead><tr><th>Feet (ft)</th><th>Meters (m)</th></tr></thead>
+      <tbody>
+        <tr><td>1 ft</td><td>0.3048 m</td></tr>
+        <tr><td>2 ft</td><td>0.6096 m</td></tr>
+        <tr><td>3 ft</td><td>0.9144 m</td></tr>
+        <tr><td>5 ft</td><td>1.524 m</td></tr>
+        <tr><td>5 ft 6 in</td><td>1.6764 m</td></tr>
+        <tr><td>5 ft 9 in</td><td>1.7526 m</td></tr>
+        <tr><td>6 ft</td><td>1.8288 m</td></tr>
+        <tr><td>10 ft</td><td>3.048 m</td></tr>
+        <tr><td>20 ft</td><td>6.096 m</td></tr>
+        <tr><td>50 ft</td><td>15.24 m</td></tr>
+        <tr><td>100 ft</td><td>30.48 m</td></tr>
+      </tbody>
+    </table>
+    <h3>Heights at a glance</h3>
+    <p>Average adult heights sit between about 5 ft 4 in (1.6256 m) and 6 ft (1.8288 m). A standard doorway is about 6 ft 8 in (2.032 m), and a 10-foot ceiling is 3.048 m.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Feet to Meters — common questions</h2>
+    <div class="faq-item">
+      <h3>How many meters is 1 foot?</h3>
+      <p>One foot is exactly 0.3048 meters. This converter uses that exact international factor and rounds the result to at most 4 decimal places.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How tall is 5 ft 9 in in meters?</h3>
+      <p>5 ft 9 in is 1.7526 m. Switch the "Feet input" setting to "Feet + inches", enter 5 and 9, and you will see it — or just type 5.75 in the feet box.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I convert meters back to feet and inches?</h3>
+      <p>Type the meters in the right box. In "Feet + inches" mode the left side shows whole feet and the inches box shows the remaining inches.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why do heights use feet and inches at all?</h3>
+      <p>Feet and inches come from the imperial system still used in the United States. Most other countries use meters and centimetres, which is why height conversion is so commonly needed on forms and visa or job applications.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is anything I enter uploaded?</h3>
+      <p>No. The conversion runs entirely in your browser.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="lbs-to-kg.html"><h3>Lbs to Kg</h3><p>Pounds to kilograms</p></a>
+      <a class="tool-card" href="kg-to-lbs.html"><h3>Kg to Lbs</h3><p>Kilograms to pounds</p></a>
+      <a class="tool-card" href="currency-converter.html"><h3>Currency Converter</h3><p>Live exchange rates</p></a>
+      <a class="tool-card" href="pst-to-est.html"><h3>PST to EST</h3><p>Pacific to Eastern time</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+window.CZ_UNIT_TOOL = {
+  aToB: function (ft) { return ft * 0.3048; },
+  bToA: function (m) { return m / 0.3048; },
+  chips: [1, 3, 5, 6, 10, 20, 100],
+  feetInches: true
+};
+</script>
+<script src="../js/unit-tools.js"></script>
+</body>
+</html>

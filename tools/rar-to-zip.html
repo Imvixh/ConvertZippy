@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAR to ZIP Converter — Convert RAR to ZIP Online Free | ConvertZippy</title>
+<meta name="description" content="Convert RAR to ZIP online for free. Your RAR archive is unpacked and re-packed as a ZIP right in your browser — no upload, no sign-up. 7Z, TAR and other archives work too.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/batch3.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">More Tools</a><span class="sep">›</span><span class="current">RAR to Zip</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>RAR to ZIP Converter</h1>
+    <p class="tool-tagline">Turn a RAR archive into a ZIP that any device can open. Drop your file in and download the ZIP — free, with no sign-up and no upload.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your archive here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose Archive</label>
+      <input type="file" id="toolFileInput" accept=".rar,.7z,.zip,.tar,.tgz,.tar.gz,.tar.bz2,.tar.xz,.gz,.bz2,.xz" hidden>
+      <p class="drop-note">RAR, 7Z, ZIP, TAR, TAR.GZ and more. One archive at a time.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Convert to ZIP</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download ZIP</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your archive is opened on your own device and is never uploaded to a server.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert RAR to ZIP</h2>
+    <ol class="how-steps">
+      <li><strong>Add your archive</strong> — click "Choose Archive" or drag and drop it into the box.</li>
+      <li><strong>Click "Convert to ZIP"</strong> — the archive is unpacked and re-packed as a ZIP, right here in your browser.</li>
+      <li><strong>Download your ZIP</strong> — open it on any phone or computer, no extra software needed.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>Why convert RAR to ZIP?</h2>
+    <p>RAR is a capable archive format, but it has one big drawback: it is proprietary. Windows cannot open RAR files out of the box, many phones need a separate app, and some office and school systems block them entirely. ZIP is the opposite — every modern operating system opens ZIP files natively, with no extra software, which makes it the safest format for sharing.</p>
+    <p>People usually convert RAR to ZIP when a download arrives as a RAR file and their device cannot open it, when they need to send files to someone who only has basic tools, or when an upload form accepts ZIP but not RAR.</p>
+    <h3>How the conversion works</h3>
+    <p>This tool unpacks your RAR archive completely — every file and folder inside it — and then packs the same contents into a brand-new ZIP archive. The files themselves are not changed in any way; only the container around them changes. Folder structure and file names are preserved.</p>
+    <h3>Good to know</h3>
+    <ul>
+      <li><strong>Password-protected RAR files</strong> cannot be opened here. Remove the password in your archive app first, then convert.</li>
+      <li><strong>The ZIP may be a little bigger or smaller</strong> than the RAR, because the two formats compress differently. The contents are identical either way.</li>
+      <li><strong>Very large archives</strong> are limited by your device's memory, since everything happens in your browser.</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>RAR to ZIP — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this RAR to ZIP converter free?</h3>
+      <p>Yes, completely free — no sign-up, no watermark and no limit on normal use.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is my archive uploaded to your server?</h3>
+      <p>No. The archive is opened and re-packed inside your browser, on your own device. Your files never leave your phone or computer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Which archive formats can I convert?</h3>
+      <p>RAR, 7Z, ZIP, TAR, TAR.GZ, TAR.BZ2, TAR.XZ and TGZ all work as input. The output is always a standard ZIP file.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I convert a password-protected RAR file?</h3>
+      <p>No — encrypted archives cannot be opened by this tool. Remove the password with your archive app first, then convert the unprotected copy.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will the files inside change in any way?</h3>
+      <p>No. Only the container changes: the files, folders and names inside the ZIP are exactly the ones that were in the RAR. The ZIP file size can differ slightly because ZIP and RAR compress differently.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="archive-converter.html"><h3>Archive Converter</h3><p>ZIP, RAR, 7Z, TAR</p></a>
+      <a class="tool-card" href="rar-to-zip.html"><h3>RAR to Zip</h3><p>RAR files to ZIP</p></a>
+      <a class="tool-card" href="compress-pdf.html"><h3>Compress PDF</h3><p>Make PDFs smaller</p></a>
+      <a class="tool-card" href="image-to-pdf.html"><h3>Image to PDF</h3><p>JPG, PNG to PDF</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+window.CZ_ARCHIVE_TOOL = { mode: 'to-zip' };
+</script>
+<script src="../js/archive-tools.js"></script>
+</body>
+</html>

@@ -27,11 +27,13 @@ Agla step: Phase 1 — pehle image/PDF tool pages (user ke go-ahead ke baad).
 - **2026-11-29** — **Development shuru (Phase 1):** pehla working tool — **Image to PDF** (`image-to-pdf.html` + `js/image-to-pdf.js`). Browser-side conversion (jsPDF library), multiple images, order list + remove, page size/orientation/margin settings, drag & drop, PDF download. Koi server upload nahi.
 
 - **2026-11-29** — **Batch workflow start (user ki instruction):** ab tools category-wise batches mein bante hain — poora batch locally ready, phir user ek saath approve karta hai, phir batch ek saath push hota hai.
-- **2026-11-29** — ✅ **BATCH 1 (PDF & Image) COMPLETE — kul 12 tool pages (Image to PDF pehle se tha, 11 naye bane), saare working, saare browser-side:** Image to PDF, JPG to PDF, PDF to Image, PDF to JPG, Compress PDF, Image Compressor, Image Resizer, HEIC to JPG, Crop Image, Image to GIF, GIF to Image, Passport Photo Maker. Har page locked template pe: guide + FAQ + related tools + privacy note. Saare JS `node --check` pass. **Push baaki hai — user ke batch approval ka wait hai.**
+- **2026-11-29** — ✅ **BATCH 1 (PDF & Image) COMPLETE — kul 12 tool pages (Image to PDF pehle se tha, 11 naye bane), saare working, saare browser-side:** Image to PDF, JPG to PDF, PDF to Image, PDF to JPG, Compress PDF, Image Compressor, Image Resizer, HEIC to JPG, Crop Image, Image to GIF, GIF to Image, Passport Photo Maker. Har page locked template pe: guide + FAQ + related tools + privacy note. Saare JS `node --check` pass. **PUSHED (2026-11-29, user ke batch approval ke baad): commit `ae20746c` — 32 files ek saath.**
+
+- **2026-11-29** — ✅ **BATCH 3 (Documents, Archive, Units, Time, Web Apps) COMPLETE — kul 15 naye tool pages, saare browser-side:** Merge PDF, Split PDF, PDF to Word, Document Converter (TXT/HTML/Markdown), EPUB to PDF, EPUB to MOBI (asli JS MOBI writer, KindleUnpack parser se validate), RAR to Zip, Archive Converter (libarchive.js — worker+wasm project mein self-hosted, kyunki cross-origin worker nahi ban sakta; bilkul ffmpeg wali seekh), PST to EST, CST to EST (Intl, DST-correct), Lbs to Kg, Kg to Lbs, Feet to Meters, Collage Maker, Color Picker. Shared files: css/batch3.css, js/archive-tools.js, js/time-tools.js, js/unit-tools.js, js/libarchive/. Saare JS node --check pass, header/footer byte-identical verify, MOBI/DOCX/TAR outputs asli parsers se validate. Homepage pe pehle se pade Merge/Split PDF ke dead links bhi ab live ho gaye. User ke ek-baar approval pe push hoga.
 
 ## Chal raha hai 🔄
-- Batch 1 ka GitHub push — user approval pending.
-- Agla batch: Video tools (Video Compressor, Video to GIF, Video to Image, Image to Video, MP4 Converter, MOV to MP4), phir Audio tools.
+- Batch 3 user ke localhost test ka wait karega.
+- Agla: Batch 4 — Currency Converter (live) + AdSense compulsory pages (About, Contact, Privacy, Terms, Disclaimer) + sitemap.xml + robots.txt.
 
 ## Agle steps ⏭️
 1. Domain convertzippy.com kharidna (pehle availability dobara check hogi).
@@ -41,3 +43,6 @@ Agla step: Phase 1 — pehle image/PDF tool pages (user ke go-ahead ke baad).
 ## Pending / Wait list
 - User apni extra must-have tools list bhejega — aane pe tools list mein merge hogi.
 - Play Store / koi aur platform abhi scope mein nahi hai.
+
+## ✅ RESOLVED — FFmpeg engine issue (2026-11-29)
+- [x] **FFmpeg engine load issue FIXED — user ne confirm kiya "audio engine kaam karne laga, perfect".** Video to MP3 / MP4 to MP3 / MP3 Converter (aur baaki 4 ffmpeg tools) mein engine load fail/atak jata tha. Teen fixes lage (v1: broken @ffmpeg/util 404 dependency hatayi — commit `2157ae77`; v2: direct CDN core URLs — commit `15be15fd`, load atak gaya; **v3: classWorkerURL blob + ESM core — commit `e8e7e3c0` — YAHI wala kaam kar gaya**, user-verified 2026-11-29 ~21:04). User ne beech mein isko park karke Batch 3/4 pehle karne ko kaha tha, lekin v3 ke retest mein engine chal gaya, isliye park cancel — issue closed.

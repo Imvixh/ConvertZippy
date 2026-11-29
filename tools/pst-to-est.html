@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PST to EST Converter — Pacific to Eastern Time | ConvertZippy</title>
+<meta name="description" content="Convert Pacific Time (PST/PDT, Los Angeles) to Eastern Time (EST/EDT, New York) instantly. Handles daylight saving automatically, with a live clock for both coasts.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/batch3.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Unit Tools</a><span class="sep">›</span><span class="current">PST to EST</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>PST to EST Converter</h1>
+    <p class="tool-tagline">Convert a Pacific Time (Los Angeles) date and time to Eastern Time (New York) — daylight saving handled automatically.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="settings" style="margin-top:0;border-top:none;padding-top:0;">
+      <div class="setting-row">
+        <div class="setting">
+          <label for="timeInput">Date and time in Los Angeles (Pacific Time)</label>
+          <input type="datetime-local" id="timeInput">
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Convert Time</button>
+    </div>
+
+    <div class="result-box">
+      <p class="live-line"><strong>Now in Los Angeles:</strong> <span id="liveFrom"></span></p>
+      <p class="live-line"><strong>Now in New York:</strong> <span id="liveTo"></span></p>
+      <div class="result-main" id="resultMain" style="margin-top:10px;"></div>
+      <p class="result-sub" id="resultSub"></p>
+    </div>
+
+    <div class="zone-table-wrap">
+      <table class="conv-table">
+        <thead><tr><th>Time zone</th><th>Same moment</th></tr></thead>
+        <tbody id="zoneTableBody"></tbody>
+      </table>
+    </div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Nothing you enter is uploaded to a server.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert PST to EST</h2>
+    <ol class="how-steps">
+      <li><strong>Pick the date and time</strong> — enter the time as it is in Pacific Time (Los Angeles). Today, right now, is filled in for you.</li>
+      <li><strong>Read the converted time</strong> — the matching Eastern Time appears instantly, with the exact time difference for that date.</li>
+      <li><strong>Check the other zones</strong> — the table below shows the same moment in Mountain, Central, UTC and London time.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>PST, PDT and Eastern Time explained</h2>
+    <p>The US Pacific coast does not stay on PST all year. From spring to autumn it observes daylight saving and becomes <strong>PDT (Pacific Daylight Time, UTC−7)</strong>; in winter it returns to <strong>PST (Pacific Standard Time, UTC−8)</strong>. The East coast does the same dance between EST (UTC−5) and EDT (UTC−4). Because both coasts switch on the same dates, Eastern Time is <strong>3 hours ahead of Pacific Time</strong> all year round — this converter still checks the real time-zone rules for the exact date you pick, so the result is always right, including on the changeover days.</p>
+    <p>This matters in daily life more than people expect: a 9 AM meeting set from Los Angeles is noon in New York, a flight landing time quoted in Eastern can confuse a Pacific traveller, and TV schedules, market openings and game start times are often announced in Eastern Time only.</p>
+    <h3>Quick examples</h3>
+    <ul>
+      <li><strong>9:00 AM Pacific</strong> = 12:00 PM (noon) Eastern</li>
+      <li><strong>12:00 PM Pacific</strong> = 3:00 PM Eastern</li>
+      <li><strong>5:00 PM Pacific</strong> = 8:00 PM Eastern</li>
+      <li><strong>9:00 PM Pacific</strong> = 12:00 AM (midnight) Eastern, the next day</li>
+    </ul>
+  </section>
+
+  <section class="faq">
+    <h2>PST to EST — common questions</h2>
+    <div class="faq-item">
+      <h3>How many hours is EST ahead of PST?</h3>
+      <p>Eastern Time is 3 hours ahead of Pacific Time. When it is 9 AM in Los Angeles, it is 12 noon in New York. This stays true all year because both coasts change clocks on the same dates.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the difference between PST and PDT?</h3>
+      <p>PST (Pacific Standard Time) is UTC−8 and applies in winter. PDT (Pacific Daylight Time) is UTC−7 and applies during daylight saving, roughly March to November. This converter uses the correct one for your date automatically.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this converter handle daylight saving changes?</h3>
+      <p>Yes. It uses the real IANA time-zone rules built into your browser, so dates around the spring and autumn clock changes convert correctly — including the unusual hours on changeover days.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why does my converted time fall on the next day?</h3>
+      <p>A 3-hour shift pushes late-evening Pacific times past midnight in the East. 10 PM in Los Angeles is 1 AM the next day in New York — the converter always shows the correct date with the time.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is anything I enter uploaded?</h3>
+      <p>No. The conversion runs entirely in your browser using its built-in time-zone database.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="pst-to-est.html"><h3>PST to EST</h3><p>Pacific to Eastern time</p></a>
+      <a class="tool-card" href="cst-to-est.html"><h3>CST to EST</h3><p>Central to Eastern time</p></a>
+      <a class="tool-card" href="currency-converter.html"><h3>Currency Converter</h3><p>Live exchange rates</p></a>
+      <a class="tool-card" href="lbs-to-kg.html"><h3>Lbs to Kg</h3><p>Pounds to kilograms</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+window.CZ_TIME_TOOL = {
+  fromZone: 'America/Los_Angeles', fromCity: 'Los Angeles', fromName: 'Pacific Time',
+  toZone: 'America/New_York', toCity: 'New York', toName: 'Eastern Time'
+};
+</script>
+<script src="../js/time-tools.js"></script>
+</body>
+</html>

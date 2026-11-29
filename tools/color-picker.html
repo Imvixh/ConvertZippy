@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Picker — Pick Colors From an Image, HEX RGB HSL Online Free | ConvertZippy</title>
+<meta name="description" content="Pick any color from a photo online for free. Click a pixel to get its HEX, RGB and HSL codes with one-click copy, plus an automatic 5-color palette from your image. Everything runs in your browser — nothing is uploaded.">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/tool.css">
+<link rel="stylesheet" href="../css/batch3.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="ConvertZippy home">
+      <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html">Web Apps</a><span class="sep">›</span><span class="current">Color Picker</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>Color Picker</h1>
+    <p class="tool-tagline">Click any point on a photo to get that pixel's exact color, or pick a color yourself — with HEX, RGB and HSL codes and one-click copy. Free, with no sign-up.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop a photo here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose Photo</label>
+      <input type="file" id="toolFileInput" accept="image/*" hidden>
+      <p class="drop-note">JPG, PNG, WebP and more — then click the photo to pick a color.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <div class="add-more-row">
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+
+    <div class="preview-wrap">
+      <h2>Your photo</h2>
+      <div class="preview-empty" id="previewEmpty">Add a photo and it will appear here. Click any point on it to pick that color.</div>
+      <canvas class="tool-canvas cp-canvas" id="pickerCanvas" width="900" height="600" hidden></canvas>
+    </div>
+
+    <div class="picked-wrap">
+      <h2>Picked color</h2>
+      <div class="manual-row">
+        <div class="setting">
+          <label for="manualColor">Or pick a color yourself</label>
+          <input type="color" id="manualColor" value="#e86a17">
+        </div>
+      </div>
+      <div class="picked-flex" style="margin-top:14px;">
+        <div class="picked-swatch" id="pickedSwatch"></div>
+        <div class="picked-values">
+          <div class="value-row">
+            <span class="v-label">HEX</span>
+            <span class="v-text" id="hexValue">#E86A17</span>
+            <button class="btn-copy" type="button" data-copy="hexValue">Copy</button>
+          </div>
+          <div class="value-row">
+            <span class="v-label">RGB</span>
+            <span class="v-text" id="rgbValue">rgb(232, 106, 23)</span>
+            <button class="btn-copy" type="button" data-copy="rgbValue">Copy</button>
+          </div>
+          <div class="value-row">
+            <span class="v-label">HSL</span>
+            <span class="v-text" id="hslValue">hsl(24, 83%, 50%)</span>
+            <button class="btn-copy" type="button" data-copy="hslValue">Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="palette-wrap" id="paletteWrap" hidden>
+        <h3>Colors in this photo</h3>
+        <div class="palette-row" id="paletteRow"></div>
+        <p class="palette-note">Click any color to copy its HEX code.</p>
+      </div>
+    </div>
+
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your photos are never uploaded to a server — they stay on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to pick a color from a photo</h2>
+    <ol class="how-steps">
+      <li><strong>Add a photo</strong> — click "Choose Photo" or drag and drop any image into the box. You can also skip the photo and use the color box below.</li>
+      <li><strong>Click the exact spot</strong> — tap or click any point on the photo, and that pixel's color appears in the big swatch.</li>
+      <li><strong>Read the codes</strong> — the same color is shown as HEX, RGB and HSL, the three formats used by designers and developers.</li>
+      <li><strong>Copy and use it</strong> — press Copy next to the format you need and paste it into your design, website, or document. The palette under the photo gives you the picture's five main colors in one click.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>HEX, RGB and HSL — which code do you need?</h2>
+    <p>Every color on a screen can be written in a few standard ways. They all describe the same color — only the format differs — so the right one is simply the one your app, website, or document asks for.</p>
+    <ul>
+      <li><strong>HEX</strong> (like #E86A17) — the most common format on the web. Use it in CSS, design tools like Figma and Canva, and anywhere a six-digit color code is asked for.</li>
+      <li><strong>RGB</strong> (like rgb(232, 106, 23)) — the amount of red, green and blue light, each from 0 to 255. Common in code, photo editors, and Office documents.</li>
+      <li><strong>HSL</strong> (like hsl(24, 83%, 50%)) — hue, saturation and lightness. The friendliest format for making variations: keep the hue, then raise lightness for a tint or lower it for a shade.</li>
+    </ul>
+    <h3>Picking the right pixel</h3>
+    <p>Photos are made of millions of pixels, and neighboring pixels can differ slightly — especially on gradients, shadows, and compressed JPG areas. For a logo or a flat design element, any click inside the shape gives nearly the same code. For a photo subject, the palette below the photo is often more useful: it averages the whole picture and shows the five colors that appear most, which is what you want for matching a theme, a presentation, or a room color to a picture.</p>
+    <h3>Everyday uses</h3>
+    <p>People use an image color picker to copy a brand color from a logo, match a website button to a product photo, find the paint or fabric shade in a room picture, build a color palette for a post or presentation, or check the exact code a client sent as a screenshot instead of a number.</p>
+  </section>
+
+  <section class="faq">
+    <h2>Color Picker — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this Color Picker free?</h3>
+      <p>Yes, completely free. There is no sign-up, no watermark, and no limit on normal use.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my photos uploaded to your server?</h3>
+      <p>No. The photo is read inside your browser, on your own device. It never leaves your phone or computer, so it is safe even for personal pictures and private designs.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does the palette work?</h3>
+      <p>The tool samples pixels across your photo, groups similar colors together, and shows the five that appear the most, averaged for a clean result. Click any palette color to copy its HEX code.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why does the same spot give slightly different codes?</h3>
+      <p>Photos — especially JPGs — store tiny variations between neighboring pixels, so two clicks a pixel apart can differ by a point or two. The difference is invisible in practice; for flat logos and graphics, every click inside the shape gives the same code.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I pick a color without a photo?</h3>
+      <p>Yes. Use the "Or pick a color yourself" box under the photo area to choose any color visually, and its HEX, RGB and HSL codes update instantly with copy buttons.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="collage-maker.html"><h3>Collage Maker</h3><p>Combine photos into one</p></a>
+      <a class="tool-card" href="image-compressor.html"><h3>Image Compressor</h3><p>Make images smaller</p></a>
+      <a class="tool-card" href="image-resizer.html"><h3>Image Resizer</h3><p>Resize in pixels</p></a>
+      <a class="tool-card" href="crop-image.html"><h3>Crop Image</h3><p>Trim and straighten photos</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="../img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About Us</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy-policy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/color-picker.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ConvertZippy — Batch 3 tool styles (Collage Maker, Color Picker) */
+
+/* Shared: range + color inputs inside settings */
+.setting input[type="range"]{width:100%;accent-color:var(--primary);}
+.setting input[type="color"]{width:100%;height:40px;padding:2px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer;}
+.add-more-row{margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.add-more-row .tool-status{font-size:13px;color:var(--body);}
+
+/* Canvas preview (both tools) */
+.preview-wrap{margin:18px 0 0;border-top:1px solid var(--border);padding-top:16px;}
+.preview-wrap h2{font-size:16px;margin:0 0 12px;}
+.tool-canvas{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:6px;background:#fff;}
+.preview-empty{border:1px dashed #C9C9C2;border-radius:6px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px;}
+
+/* Color Picker: swatch + values */
+.picked-wrap{margin:18px 0 0;border-top:1px solid var(--border);padding-top:16px;}
+.picked-wrap h2{font-size:16px;margin:0 0 12px;}
+.picked-flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;}
+.picked-swatch{width:110px;height:110px;flex:none;border:1px solid var(--border);border-radius:8px;background:#fff;}
+.picked-values{flex:1;min-width:240px;}
+.value-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:6px;padding:7px 10px;margin-bottom:8px;background:#fff;}
+.value-row .v-label{font-size:12px;font-weight:800;color:var(--heading);width:36px;flex:none;}
+.value-row .v-text{font-size:13.5px;color:var(--heading);flex:1;word-break:break-all;font-family:Consolas,Menlo,monospace;}
+.btn-copy{background:#fff;color:var(--heading);font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:6px;cursor:pointer;border:1px solid var(--border);flex:none;}
+.btn-copy:hover{border-color:var(--primary);color:var(--primary);}
+.manual-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;}
+.manual-row .setting{max-width:200px;}
+
+/* Palette */
+.palette-wrap{margin:18px 0 0;}
+.palette-wrap h3{font-size:14.5px;margin:0 0 10px;color:var(--heading);}
+.palette-row{display:flex;gap:10px;flex-wrap:wrap;}
+.palette-swatch{width:86px;border:1px solid var(--border);border-radius:6px;overflow:hidden;cursor:pointer;background:#fff;padding:0;text-align:center;}
+.palette-swatch .ps-color{display:block;height:52px;}
+.palette-swatch .ps-hex{display:block;font-size:11.5px;font-weight:700;color:var(--heading);padding:5px 2px;font-family:Consolas,Menlo,monospace;}
+.palette-swatch:hover{border-color:var(--primary);}
+.palette-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+.cp-canvas{cursor:crosshair;}
+
+@media (max-width:720px){
+  .picked-swatch{width:84px;height:84px;}
+  .palette-swatch{width:calc(20% - 8px);min-width:58px;}
+}
+
+/* Archive, Time & Unit tools: text-like inputs inside settings */
+.setting input[type="number"],
+.setting input[type="text"],
+.setting input[type="datetime-local"]{width:100%;font-size:14px;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--heading);box-sizing:border-box;}
+
+/* Quick-preset chips (unit converters) */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px;}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--heading);cursor:pointer;}
+.chip:hover{border-color:var(--primary);color:var(--primary);}
+
+/* Result display (time + unit converters) */
+.result-box{margin:16px 0 0;border:1px solid var(--border);border-radius:6px;padding:14px 16px;background:var(--bg);}
+.result-main{font-size:17px;font-weight:700;color:var(--heading);line-height:1.45;}
+.result-sub{font-size:13.5px;color:var(--body);margin:5px 0 0;line-height:1.55;}
+.live-line{font-size:13.5px;color:var(--body);margin:0 0 6px;line-height:1.55;}
+.live-line:last-child{margin-bottom:0;}
+.live-line strong{color:var(--heading);}
+
+/* Conversion / zone tables */
+.conv-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 16px;}
+.conv-table th,.conv-table td{border:1px solid var(--border);padding:8px 10px;text-align:left;color:var(--body);}
+.conv-table th{background:var(--bg);color:var(--heading);font-weight:700;}
+.zone-table-wrap{margin:16px 0 0;}
+.zone-table-wrap .conv-table{margin:0;}
+
+/* Document & PDF tools (Merge/Split/PDF to Word/Document Converter/EPUB) */
+
+/* Progress bar (same look as Batch 2) */
+.progress-wrap{margin-top:14px;}
+.progress-bar{height:10px;border-radius:6px;background:#EFEFEA;overflow:hidden;}
+.progress-fill{height:100%;width:0%;background:var(--primary);border-radius:6px;transition:width .2s ease;}
+.progress-text{font-size:13px;color:var(--heading);margin:6px 0 0;font-weight:600;}
+
+.setting input[type="text"]:disabled{background:var(--bg);color:var(--muted);}
+
+/* Paste-text area (Document Converter) */
+.text-input{width:100%;min-height:150px;font-size:14px;line-height:1.6;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--heading);resize:vertical;font-family:inherit;box-sizing:border-box;}
+.text-input:focus{outline:none;border-color:var(--primary);}
+
+/* Small buttons inside a file row (Merge PDF order controls) */
+.row-actions{display:flex;gap:8px;margin-left:auto;align-items:center;flex:none;}
+.row-btn{background:#fff;border:1px solid var(--border);border-radius:6px;color:var(--heading);font-size:12.5px;padding:5px 10px;cursor:pointer;}
+.row-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary);}
+.row-btn:disabled{opacity:.45;cursor:not-allowed;}
+.row-actions .file-remove{margin-left:0;}
