@@ -49,7 +49,7 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
   - **Image Converter:** JPG to PDF · PDF to JPG · HEIC to JPG · Image to PDF · Image Compressor · Image to GIF · GIF to Image
   - **Document & Ebook:** PDF to Word · EPUB to PDF · EPUB to MOBI · Document Converter · PDF to Image · Image to PDF
   - **Archive & Time:** RAR to Zip · Archive Converter · PST to EST · CST to EST
-  - **Unit Converter:** Lbs to Kg · Kg to Lbs · Feet to Meters
+  - **Unit Converter:** Lbs to Kg · Kg to Lbs · Feet to Meters · Currency Converter (live rates)
   - **Web Apps:** Collage Maker · Image Resizer · Crop Image · Color Picker · Passport Photo Maker
   - **Company:** About Us · Contact · Privacy Policy · Terms of Service
   - **Contact Info (alag bada block):** Email: support@convertzippy.com (domain email — banana/confirm karna baaki hai) · Contact page ka link · ek line: "Tool mein dikkat aaye to email karo, hum reply karenge." Koi phone number ya fake address nahi hoga.
@@ -62,7 +62,7 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
   - PDF Tools → Image to PDF, PDF to Image, PDF to Word, Compress PDF, Merge PDF, Split PDF (jo tools live hain wahi dikhenge)
   - Image Tools → Image Compressor, Image Resizer, Image to PDF, PDF to Image, HEIC to JPG, Image to GIF, GIF to Image, Crop Image, Passport Photo Maker
   - Video Tools → Video Compressor, Video to GIF, Video to Image, Image to Video, MP4 Converter, MOV to MP4
-  - More Tools → Audio Converter, MP3 Converter, EPUB to PDF, RAR to Zip, Unit Converter, Collage Maker, Color Picker
+  - More Tools → Audio Converter, MP3 Converter, EPUB to PDF, RAR to Zip, Unit Converter, Currency Converter, Collage Maker, Color Picker
   Panel white background, 1px light border, flat category icons ke saath; mouse item se hat te hi panel band. Panel mein koi ad nahi hoga (AdSense-safe §7).
 - Button hover: orange ek shade gehra (`#D15E12`), koi bada animation nahi.
 - Card hover: border orange (upar Section 4).

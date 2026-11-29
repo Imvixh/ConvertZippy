@@ -81,6 +81,7 @@ URL pattern flat rakha jayega, jaise `convertzippy.com/image-to-pdf` — SEO ke 
 **Document & Ebook:** `/epub-to-pdf` `/epub-to-mobi` `/document-converter`
 **Archive & Time:** `/rar-to-zip` `/archive-converter` `/pst-to-est` `/cst-to-est`
 **Unit Converters:** `/lbs-to-kg` `/kg-to-lbs` `/feet-to-meters`
+**Currency Converter:** `/currency-converter` — LIVE exchange rates (user ne 2026-11-29 add kiya). Rates free public API se browser mein hi fetch honge (open.er-api.com — koi API key nahi, koi server nahi, ConvertZippy ke browser-side rule ke hisaab se). Page pe rate ka source + "rates roz update hote hain, bank/market rate se thoda alag ho sakta hai" wali ek line disclaimer zaroor rahegi.
 
 **Compulsory pages:** `/about` `/contact` `/privacy-policy` `/terms` `/disclaimer` (+ 404 page)
 
