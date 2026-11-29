@@ -123,9 +123,30 @@
     if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
   });
 
+  /* Apne khud ke chhote helpers — pehle @ffmpeg/util ki UMD file CDN se
+     load hoti thi, lekin us package mein koi UMD build hai hi nahi (404),
+     isliye FFmpegUtil hamesha undefined rehta tha aur har conversion
+     "video engine could not be loaded" pe ruk jata tha. Ab koi external
+     util dependency nahi hai. */
+  function toBlobURL(url, mimeType) {
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('core-download-' + res.status);
+      return res.arrayBuffer();
+    }).then(function (buf) {
+      return URL.createObjectURL(new Blob([buf], { type: mimeType }));
+    });
+  }
+  function fetchFile(file) {
+    if (typeof file === 'string') {
+      return fetch(file).then(function (res) { return res.arrayBuffer(); })
+        .then(function (buf) { return new Uint8Array(buf); });
+    }
+    return file.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+  }
+
   function loadFFmpeg() {
     if (ffmpegLoaded) return Promise.resolve();
-    if (!window.FFmpegWASM || !window.FFmpegUtil) {
+    if (!window.FFmpegWASM) {
       return Promise.reject(new Error('engine-missing'));
     }
     setProgress(5, 'Loading the video engine — this happens only the first time…');
@@ -134,7 +155,7 @@
       var pct = Math.round((e.progress || 0) * 100);
       if (pct > 0) setProgress(pct, 'Processing… ' + pct + '%');
     });
-    var toBlobURL = window.FFmpegUtil.toBlobURL;
+    if (window.console) ffmpeg.on('log', function (e) { console.log('[ffmpeg]', e.message); });
     return Promise.all([
       toBlobURL(CORE_BASE + '/ffmpeg-core.js', 'text/javascript'),
       toBlobURL(CORE_BASE + '/ffmpeg-core.wasm', 'application/wasm')
@@ -143,6 +164,9 @@
     }).then(function () {
       ffmpegLoaded = true;
       setProgress(10, 'Engine ready…');
+    }).catch(function (err) {
+      if (window.console) console.error('[ConvertZippy] engine load failed:', err);
+      throw new Error('engine-missing');
     });
   }
 
@@ -163,7 +187,6 @@
     statusEl.textContent = '';
 
     loadFFmpeg().then(function () {
-      var fetchFile = window.FFmpegUtil.fetchFile;
       var inExt = (current.file.name.match(/\.[^.]+$/) || ['.dat'])[0].toLowerCase();
       var inName = 'input' + inExt;
       var outName = 'output.' + CFG.outputExt;
