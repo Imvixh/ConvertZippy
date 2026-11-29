@@ -59,3 +59,5 @@ Agla step: Phase 1 — pehle image/PDF tool pages (user ke go-ahead ke baad).
 
 ## ✅ RESOLVED — FFmpeg engine issue (2026-11-29)
 - [x] **FFmpeg engine load issue FIXED — user ne confirm kiya "audio engine kaam karne laga, perfect".** Video to MP3 / MP4 to MP3 / MP3 Converter (aur baaki 4 ffmpeg tools) mein engine load fail/atak jata tha. Teen fixes lage (v1: broken @ffmpeg/util 404 dependency hatayi — commit `2157ae77`; v2: direct CDN core URLs — commit `15be15fd`, load atak gaya; **v3: classWorkerURL blob + ESM core — commit `e8e7e3c0` — YAHI wala kaam kar gaya**, user-verified 2026-11-29 ~21:04). User ne beech mein isko park karke Batch 3/4 pehle karne ko kaha tha, lekin v3 ke retest mein engine chal gaya, isliye park cancel — issue closed.
+
+- **2026-11-30** — AdSense site connection: Google AdSense code snippet (ca-pub-2655641171293330) saari 75 pages ke head mein lagaya gaya + ads.txt file root mein add (commit 3a9c0b41). User AdSense mein Verify karega, phir review/approval ka wait.
