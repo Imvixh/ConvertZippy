@@ -144,23 +144,42 @@
     return file.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
   }
 
+  function makeFFmpeg() {
+    var inst = new window.FFmpegWASM.FFmpeg();
+    inst.on('progress', function (e) {
+      var pct = Math.round((e.progress || 0) * 100);
+      if (pct > 0) setProgress(pct, 'Processing… ' + pct + '%');
+    });
+    if (window.console) inst.on('log', function (e) { console.log('[ffmpeg]', e.message); });
+    return inst;
+  }
+
   function loadFFmpeg() {
     if (ffmpegLoaded) return Promise.resolve();
     if (!window.FFmpegWASM) {
       return Promise.reject(new Error('engine-missing'));
     }
     setProgress(5, 'Loading the video engine — this happens only the first time…');
-    ffmpeg = new window.FFmpegWASM.FFmpeg();
-    ffmpeg.on('progress', function (e) {
-      var pct = Math.round((e.progress || 0) * 100);
-      if (pct > 0) setProgress(pct, 'Processing… ' + pct + '%');
-    });
-    if (window.console) ffmpeg.on('log', function (e) { console.log('[ffmpeg]', e.message); });
-    return Promise.all([
-      toBlobURL(CORE_BASE + '/ffmpeg-core.js', 'text/javascript'),
-      toBlobURL(CORE_BASE + '/ffmpeg-core.wasm', 'application/wasm')
-    ]).then(function (urls) {
-      return ffmpeg.load({ coreURL: urls[0], wasmURL: urls[1] });
+    /* Pehla tareeka — CDN ke seedhe URLs. Ye zaroori hai: ffmpeg ka worker
+       CDN origin se chalta hai, aur woh page ke banaye hue blob URLs ko
+       importScripts se load NAHI kar sakta (alag origin), isliye blob wala
+       tareeka "Loading…" ke baad apne aap kat jata tha. Seedhe URLs pe
+       worker core ko classic script ki tarah load kar leta hai.
+       Agar seedha tareeka kabhi fail ho, to blob wala fallback try hota hai. */
+    ffmpeg = makeFFmpeg();
+    return ffmpeg.load({
+      coreURL: CORE_BASE + '/ffmpeg-core.js',
+      wasmURL: CORE_BASE + '/ffmpeg-core.wasm'
+    }).catch(function (firstErr) {
+      if (window.console) console.warn('[ConvertZippy] direct core load failed, trying blob URLs:', firstErr);
+      try { ffmpeg.terminate(); } catch (e) {}
+      ffmpeg = makeFFmpeg();
+      return Promise.all([
+        toBlobURL(CORE_BASE + '/ffmpeg-core.js', 'text/javascript'),
+        toBlobURL(CORE_BASE + '/ffmpeg-core.wasm', 'application/wasm')
+      ]).then(function (urls) {
+        return ffmpeg.load({ coreURL: urls[0], wasmURL: urls[1] });
+      });
     }).then(function () {
       ffmpegLoaded = true;
       setProgress(10, 'Engine ready…');
