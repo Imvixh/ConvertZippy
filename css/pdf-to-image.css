@@ -1,0 +1,12 @@
+/* ConvertZippy — PDF to Image / PDF to JPG: page-specific styles only.
+   Shared tool styles live in tool.css; the .page-grid / .page-card /
+   .file-badge classes used by these pages are defined there. */
+
+/* Locked format select (PDF to JPG page) */
+.setting select:disabled{background:var(--bg);color:var(--muted);cursor:not-allowed;}
+
+/* Results grid stays hidden until the first page is converted */
+.page-grid:empty{display:none;margin:0;}
+
+/* Per-page download link */
+.page-card a:hover{text-decoration:underline;}

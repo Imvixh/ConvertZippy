@@ -1,0 +1,15 @@
+/* ConvertZippy — Image Compressor page styles */
+
+/* Quality slider */
+.setting input[type="range"]{width:100%;accent-color:var(--primary);margin:8px 0 2px;cursor:pointer;}
+#qualityValue{color:var(--primary);}
+
+/* Per-file download link inside result rows */
+.file-row .file-download{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--primary);white-space:nowrap;}
+.file-row .file-download:hover{text-decoration:underline;}
+.file-row .file-remove{margin-left:0;}
+
+/* Result figures in the size line */
+.file-size .save-good{color:#2E7D32;font-weight:700;}
+.file-size .save-bad{color:#B3261E;font-weight:700;}
+.file-size .save-error{color:#B3261E;}

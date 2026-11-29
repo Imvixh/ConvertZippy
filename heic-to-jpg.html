@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEIC to JPG Converter — Convert iPhone Photos to JPG Online Free | ConvertZippy</title>
+<meta name="description" content="Convert HEIC and HEIF photos from your iPhone to JPG or PNG online for free. Convert multiple photos at once and download them individually or as a ZIP. Files are processed in your browser — nothing is uploaded.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tool.css">
+<link rel="stylesheet" href="css/heic-to-jpg.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="ConvertZippy home">
+      <img src="img/logo-badge.svg" alt="ConvertZippy logo" width="38" height="38">
+      <span class="brand-text">Convert<span>Zippy</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <div class="nav-item">
+        <span class="nav-label">PDF Tools</span>
+        <div class="nav-panel">
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="compress-pdf.html">Compress PDF</a>
+          <a href="merge-pdf.html">Merge PDF</a>
+          <a href="split-pdf.html">Split PDF</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Image Tools</span>
+        <div class="nav-panel">
+          <a href="image-compressor.html">Image Compressor</a>
+          <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-to-pdf.html">Image to PDF</a>
+          <a href="heic-to-jpg.html">HEIC to JPG</a>
+          <a href="image-to-gif.html">Image to GIF</a>
+          <a href="gif-to-image.html">GIF to Image</a>
+          <a href="crop-image.html">Crop Image</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Video Tools</span>
+        <div class="nav-panel">
+          <a href="video-compressor.html">Video Compressor</a>
+          <a href="video-to-gif.html">Video to GIF</a>
+          <a href="video-to-image.html">Video to Image</a>
+          <a href="image-to-video.html">Image to Video</a>
+          <a href="mp4-converter.html">MP4 Converter</a>
+          <a href="mov-to-mp4.html">MOV to MP4</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Audio Tools</span>
+        <div class="nav-panel">
+          <a href="mp3-converter.html">MP3 Converter</a>
+          <a href="mp4-to-mp3.html">MP4 to MP3</a>
+          <a href="video-to-mp3.html">Video to MP3</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">Unit Tools</span>
+        <div class="nav-panel">
+          <a href="currency-converter.html">Currency Converter</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
+          <a href="pst-to-est.html">PST to EST</a>
+          <a href="cst-to-est.html">CST to EST</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label">More Tools</span>
+        <div class="nav-panel">
+          <a href="epub-to-pdf.html">EPUB to PDF</a>
+          <a href="epub-to-mobi.html">EPUB to MOBI</a>
+          <a href="document-converter.html">Document Converter</a>
+          <a href="rar-to-zip.html">RAR to Zip</a>
+          <a href="archive-converter.html">Archive Converter</a>
+          <a href="collage-maker.html">Collage Maker</a>
+          <a href="color-picker.html">Color Picker</a>
+          <a href="passport-photo-maker.html">Passport Photo Maker</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span class="sep">›</span><a href="index.html">Image Tools</a><span class="sep">›</span><span class="current">HEIC to JPG</span>
+  </nav>
+
+  <section class="tool-head">
+    <h1>HEIC to JPG Converter</h1>
+    <p class="tool-tagline">Turn HEIC photos from your iPhone or iPad into JPG images that open anywhere. Convert several photos at once and download them one by one or together as a ZIP file — free, with no sign-up.</p>
+  </section>
+
+  <section class="tool-box">
+    <div class="drop-box" id="toolDropBox">
+      <p class="drop-text">Drop your HEIC photos here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose HEIC Photos</label>
+      <input type="file" id="toolFileInput" accept=".heic,.heif,image/heic,image/heif" multiple hidden>
+      <p class="drop-note">HEIC and HEIF files from iPhone and iPad — you can select multiple photos at once.</p>
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+    <p class="add-more" id="addMoreWrap" style="display:none;">
+      <label class="btn-secondary" for="toolFileInput">+ Add more photos</label>
+    </p>
+
+    <div class="settings">
+      <h2>Conversion Settings</h2>
+      <div class="setting-row">
+        <div class="setting">
+          <label for="outFormat">Output format</label>
+          <select id="outFormat">
+            <option value="image/jpeg" selected>JPG</option>
+            <option value="image/png">PNG</option>
+          </select>
+          <p class="setting-note">JPG opens on every device and is best for sharing photos. PNG keeps full quality but makes larger files.</p>
+        </div>
+        <div class="setting">
+          <label for="qualityRange">JPG quality: <span id="qualityValue">92</span>%</label>
+          <input type="range" id="qualityRange" min="10" max="100" step="1" value="92">
+          <p class="setting-note">Higher quality means a bigger file. 92% is a good balance for photos. This setting applies to JPG only.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-actions">
+      <button class="btn-convert" id="convertBtn" type="button">Convert Photos</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download All (ZIP)</button>
+      <span class="tool-status" id="toolStatus"></span>
+    </div>
+
+    <div class="file-list" id="resultList"></div>
+    <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your photos are never uploaded to a server — they stay on your device from start to finish.</p>
+  </section>
+
+  <section class="how">
+    <h2>How to convert HEIC to JPG</h2>
+    <ol class="how-steps">
+      <li><strong>Add your HEIC photos</strong> — click "Choose HEIC Photos" or drag and drop them into the box. You can add several at once.</li>
+      <li><strong>Pick your settings</strong> — choose JPG or PNG output and set the JPG quality if you need to.</li>
+      <li><strong>Click "Convert Photos"</strong> — each photo is converted right here in your browser, one after another.</li>
+      <li><strong>Download your images</strong> — save each photo on its own, or grab them all together in one ZIP file.</li>
+    </ol>
+  </section>
+
+  <section class="guide">
+    <h2>What is a HEIC file?</h2>
+    <p>HEIC is the photo format iPhones and iPads have used since iOS 11. It keeps photos looking great while taking up roughly half the space of a JPG, which is handy on your phone. The problem starts when you move those photos somewhere else: many Windows computers, older apps, printers and websites still cannot open HEIC files, so a photo that looks fine on your iPhone may refuse to open anywhere else.</p>
+    <p>Converting HEIC to JPG solves that in seconds. JPG is the most widely supported image format in the world — it opens on every phone, computer, browser and printer, and every website accepts it for uploads. The conversion on this page happens locally, on your own device, so even personal photos never leave your phone or computer.</p>
+    <h3>JPG or PNG — which should you pick?</h3>
+    <ul>
+      <li>Pick <strong>JPG</strong> for normal photos. Files stay small, quality stays high, and everything can open them.</li>
+      <li>Pick <strong>PNG</strong> when you need the sharpest possible result, for example a screenshot-style image with text. Expect larger files.</li>
+      <li>Sharing on WhatsApp, email or social media? JPG at 92% quality is the safe, standard choice.</li>
+    </ul>
+    <h3>Good to know before you convert</h3>
+    <p>Converting to JPG is a one-way step: a JPG cannot be turned back into the original HEIC file. Keep your original HEIC photos backed up if you might need them later. Also, small extras stored in HEIC files — like the short motion clip in a Live Photo — are not carried into a JPG; you simply get the still photo, which is what most people want.</p>
+  </section>
+
+  <section class="faq">
+    <h2>HEIC to JPG — common questions</h2>
+    <div class="faq-item">
+      <h3>Is this HEIC to JPG converter free?</h3>
+      <p>Yes, completely free. There is no sign-up, no watermark on your images, and no limit on normal use.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my photos uploaded to your server?</h3>
+      <p>No. The conversion happens inside your browser, on your own device. Your photos never leave your phone or computer, so this tool is safe even for private family pictures.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Will my photos lose quality when converted to JPG?</h3>
+      <p>At the default 92% quality setting, the difference is not visible in normal viewing. If every bit of detail matters, choose PNG output instead — it keeps the image exactly as it was.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I convert many HEIC photos at once?</h3>
+      <p>Yes. Add as many photos as you like, convert them together, and download them individually or all at once in a single ZIP file.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why won't my iPhone photos open on my Windows computer?</h3>
+      <p>Because they are HEIC files, and Windows does not support that format out of the box in many setups. Converting them to JPG here gives you photos that open everywhere, with no extra software to install.</p>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Related tools</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="image-compressor.html"><h3>Image Compressor</h3><p>Reduce image size</p></a>
+      <a class="tool-card" href="image-resizer.html"><h3>Image Resizer</h3><p>Resize in pixels</p></a>
+      <a class="tool-card" href="crop-image.html"><h3>Crop Image</h3><p>Trim photo edges</p></a>
+      <a class="tool-card" href="image-to-pdf.html"><h3>Image to PDF</h3><p>JPG, PNG to PDF</p></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-about">
+      <div class="footer-brand">
+        <img src="img/logo-badge.svg" alt="ConvertZippy logo" width="36" height="36">
+        <span class="brand-text light">Convert<span>Zippy</span></span>
+      </div>
+      <p>Free online file tools — convert, compress and resize PDF, images, video and more, right in your browser. Your files are processed on your own device and are never uploaded to any server.</p>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p>Email:</p>
+      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Video Converter</h4>
+      <a href="mp4-converter.html">MP4 Converter</a>
+      <a href="video-to-gif.html">Video to GIF</a>
+      <a href="mov-to-mp4.html">MOV to MP4</a>
+      <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-to-image.html">Video to Image</a>
+      <a href="image-to-video.html">Image to Video</a>
+    </div>
+    <div class="footer-col">
+      <h4>Audio Converter</h4>
+      <a href="mp3-converter.html">MP3 Converter</a>
+      <a href="mp4-to-mp3.html">MP4 to MP3</a>
+      <a href="video-to-mp3.html">Video to MP3</a>
+    </div>
+    <div class="footer-col">
+      <h4>Image Converter</h4>
+      <a href="image-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-image.html">PDF to JPG</a>
+      <a href="heic-to-jpg.html">HEIC to JPG</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+      <a href="image-compressor.html">Image Compressor</a>
+      <a href="image-to-gif.html">Image to GIF</a>
+      <a href="gif-to-image.html">GIF to Image</a>
+    </div>
+    <div class="footer-col">
+      <h4>Document &amp; Ebook</h4>
+      <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="epub-to-pdf.html">EPUB to PDF</a>
+      <a href="epub-to-mobi.html">EPUB to MOBI</a>
+      <a href="document-converter.html">Document Converter</a>
+      <a href="pdf-to-image.html">PDF to Image</a>
+      <a href="image-to-pdf.html">Image to PDF</a>
+    </div>
+    <div class="footer-col">
+      <h4>Archive &amp; Time</h4>
+      <a href="rar-to-zip.html">RAR to Zip</a>
+      <a href="archive-converter.html">Archive Converter</a>
+      <a href="pst-to-est.html">PST to EST</a>
+      <a href="cst-to-est.html">CST to EST</a>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Converter</h4>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
+      <a href="currency-converter.html">Currency Converter</a>
+    </div>
+    <div class="footer-col">
+      <h4>Web Apps</h4>
+      <a href="collage-maker.html">Collage Maker</a>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="crop-image.html">Crop Image</a>
+      <a href="color-picker.html">Color Picker</a>
+      <a href="passport-photo-maker.html">Passport Photo Maker</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year">2026</span> convertzippy.com — All rights reserved. Files are processed in your browser — nothing is uploaded.</span>
+    <span class="made-in">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21s-7.6-4.9-10.1-9.4C.3 8.5 2.3 4.9 5.8 4.9c2 0 3.5 1.1 4.4 2.5l1.8 2.7 1.8-2.7c.9-1.4 2.4-2.5 4.4-2.5 3.5 0 5.5 3.6 3.9 6.7C19.6 16.1 12 21 12 21z" fill="#D9534F"/></svg> in India</span>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/heic-to-jpg.js"></script>
+</body>
+</html>

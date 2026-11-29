@@ -55,6 +55,14 @@
 .guide p{font-size:14.5px;color:var(--body);line-height:1.75;margin:0 0 12px;}
 .guide ul{margin:0 0 12px;padding-left:20px;color:var(--body);font-size:14.5px;line-height:1.8;}
 
+/* Converted pages grid (PDF to Image) */
+.page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0 0;}
+.page-card{border:1px solid var(--border);border-radius:6px;padding:8px;text-align:center;}
+.page-card img{width:100%;height:auto;border:1px solid var(--border);border-radius:4px;display:block;}
+.page-card p{font-size:12.5px;color:var(--body);margin:8px 0 6px;}
+.page-card a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--primary);}
+.file-badge{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--border);border-radius:4px;font-size:12px;font-weight:800;color:var(--primary);}
+
 /* Related tools */
 .related{padding:30px 0 0;}
 .related h2{font-size:21px;margin:0 0 14px;}

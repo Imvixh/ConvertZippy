@@ -1,0 +1,12 @@
+/* ConvertZippy — HEIC to JPG page styles (tool-specific only) */
+
+/* Quality slider inside a settings block */
+.setting input[type="range"]{width:100%;margin:4px 0 2px;accent-color:var(--primary);cursor:pointer;}
+.setting input[type="range"]:disabled{cursor:not-allowed;opacity:.45;}
+.setting label #qualityValue{color:var(--primary);}
+
+/* Converted results list */
+#resultList{margin-top:14px;}
+.file-row .file-download{margin-left:auto;background:var(--primary);border:1px solid var(--primary);border-radius:6px;color:#fff;font-size:12.5px;font-weight:700;padding:6px 12px;cursor:pointer;flex:none;}
+.file-row .file-download:hover{background:#D25E12;}
+.file-row .file-failed{margin-left:auto;font-size:12.5px;font-weight:700;color:#B3261E;flex:none;}

@@ -1,0 +1,13 @@
+/* ConvertZippy — Crop Image page styles (tool-specific only) */
+
+/* Crop workspace */
+.crop-area{margin:16px 0 0;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#F0F0EC;max-height:480px;}
+.crop-area img{display:block;max-width:100%;max-height:480px;}
+
+/* Keep the cropper canvas inside the workspace height */
+.crop-area .cropper-container{max-height:480px;}
+
+/* Cropper.js draws its own UI in the theme colour where possible */
+.crop-area .cropper-view-box{outline-color:var(--primary);}
+.crop-area .cropper-line,
+.crop-area .cropper-point{background-color:var(--primary);}

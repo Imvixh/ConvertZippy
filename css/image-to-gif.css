@@ -1,0 +1,7 @@
+/* ConvertZippy — Image to GIF page only */
+
+/* Resulting GIF preview inside the tool box */
+.gif-preview{display:none;margin:18px 0 0;border-top:1px solid var(--border);padding-top:16px;text-align:center;}
+.gif-preview.show{display:block;}
+.gif-preview-label{font-size:13px;font-weight:700;color:var(--heading);margin:0 0 10px;text-align:left;}
+.gif-preview img{max-width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:#fff;}

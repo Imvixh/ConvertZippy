@@ -26,8 +26,12 @@ Agla step: Phase 1 — pehle image/PDF tool pages (user ke go-ahead ke baad).
 - **2026-11-29** — 🔒 **TOOL PAGE TEMPLATE LOCKED.** Template design (Image to PDF sample page ke saath) user ne approve kiya: breadcrumb, title + tagline, centered upload box, settings with explanations, Convert/Download buttons, privacy line, how-it-works, guide, FAQ, related tools + shared header/footer. User ki ek correction: upload box ka content (text + button) hamesha CENTER mein rahega. Template styles alag file `css/tool.css` mein hain — locked homepage ki `css/style.css` untouched hai.
 - **2026-11-29** — **Development shuru (Phase 1):** pehla working tool — **Image to PDF** (`image-to-pdf.html` + `js/image-to-pdf.js`). Browser-side conversion (jsPDF library), multiple images, order list + remove, page size/orientation/margin settings, drag & drop, PDF download. Koi server upload nahi.
 
+- **2026-11-29** — **Batch workflow start (user ki instruction):** ab tools category-wise batches mein bante hain — poora batch locally ready, phir user ek saath approve karta hai, phir batch ek saath push hota hai.
+- **2026-11-29** — ✅ **BATCH 1 (PDF & Image) COMPLETE — kul 12 tool pages (Image to PDF pehle se tha, 11 naye bane), saare working, saare browser-side:** Image to PDF, JPG to PDF, PDF to Image, PDF to JPG, Compress PDF, Image Compressor, Image Resizer, HEIC to JPG, Crop Image, Image to GIF, GIF to Image, Passport Photo Maker. Har page locked template pe: guide + FAQ + related tools + privacy note. Saare JS `node --check` pass. **Push baaki hai — user ke batch approval ka wait hai.**
+
 ## Chal raha hai 🔄
-- Phase 1: baaki image/PDF tools (PDF to Image, Image Compressor, JPG to PDF, HEIC to JPG, Image Resizer...) — ek-ek karke isi template pe.
+- Batch 1 ka GitHub push — user approval pending.
+- Agla batch: Video tools (Video Compressor, Video to GIF, Video to Image, Image to Video, MP4 Converter, MOV to MP4), phir Audio tools.
 
 ## Agle steps ⏭️
 1. Domain convertzippy.com kharidna (pehle availability dobara check hogi).

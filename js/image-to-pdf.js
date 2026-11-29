@@ -182,6 +182,6 @@
   });
 
   downloadBtn.addEventListener('click', function () {
-    if (pdfDoc) pdfDoc.save('convertzippy-image-to-pdf.pdf');
+    if (pdfDoc) pdfDoc.save(window.CZ_PDF_NAME || 'convertzippy-image-to-pdf.pdf');
   });
 })();
