@@ -154,31 +154,36 @@
     return inst;
   }
 
+  var CORE_ESM_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+  var CLASS_WORKER_URL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js';
+
   function loadFFmpeg() {
     if (ffmpegLoaded) return Promise.resolve();
     if (!window.FFmpegWASM) {
       return Promise.reject(new Error('engine-missing'));
     }
     setProgress(5, 'Loading the video engine — this happens only the first time…');
-    /* Pehla tareeka — CDN ke seedhe URLs. Ye zaroori hai: ffmpeg ka worker
-       CDN origin se chalta hai, aur woh page ke banaye hue blob URLs ko
-       importScripts se load NAHI kar sakta (alag origin), isliye blob wala
-       tareeka "Loading…" ke baad apne aap kat jata tha. Seedhe URLs pe
-       worker core ko classic script ki tarah load kar leta hai.
-       Agar seedha tareeka kabhi fail ho, to blob wala fallback try hota hai. */
+    /* Sahi recipe (v3) — browser kisi dusre origin (CDN) se seedha Web Worker
+       NAHI bana sakta, isliye pehle do koshishen atki/kat gayin:
+       1) util file 404 thi, 2) blob core ko cross-origin worker utha nahi paya,
+       3) bina classWorkerURL ke CDN worker ban hi nahi pata aur load atak jata hai.
+       Ab: worker khud blob URL se (same-origin, bundled 814 file), aur core
+       ESM version ke seedhe CDN URLs se — module worker usko import() se
+       load karta hai, jo cross-origin allowed hai (CORS * milta hai). */
     ffmpeg = makeFFmpeg();
-    return ffmpeg.load({
-      coreURL: CORE_BASE + '/ffmpeg-core.js',
-      wasmURL: CORE_BASE + '/ffmpeg-core.wasm'
+    return toBlobURL(CLASS_WORKER_URL, 'text/javascript').then(function (workerBlobUrl) {
+      return ffmpeg.load({
+        classWorkerURL: workerBlobUrl,
+        coreURL: CORE_ESM_BASE + '/ffmpeg-core.js',
+        wasmURL: CORE_ESM_BASE + '/ffmpeg-core.wasm'
+      });
     }).catch(function (firstErr) {
-      if (window.console) console.warn('[ConvertZippy] direct core load failed, trying blob URLs:', firstErr);
+      if (window.console) console.warn('[ConvertZippy] blob-worker load failed, trying direct UMD core:', firstErr);
       try { ffmpeg.terminate(); } catch (e) {}
       ffmpeg = makeFFmpeg();
-      return Promise.all([
-        toBlobURL(CORE_BASE + '/ffmpeg-core.js', 'text/javascript'),
-        toBlobURL(CORE_BASE + '/ffmpeg-core.wasm', 'application/wasm')
-      ]).then(function (urls) {
-        return ffmpeg.load({ coreURL: urls[0], wasmURL: urls[1] });
+      return ffmpeg.load({
+        coreURL: CORE_BASE + '/ffmpeg-core.js',
+        wasmURL: CORE_BASE + '/ffmpeg-core.wasm'
       });
     }).then(function () {
       ffmpegLoaded = true;
