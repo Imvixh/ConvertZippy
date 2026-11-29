@@ -131,6 +131,7 @@
       statusEl.textContent = 'Please choose image files (JPG, PNG, WebP...).';
     }
     renderList();
+    if (added > 0) scheduleLive(true);
   }
 
   input.addEventListener('change', function () {
@@ -154,17 +155,67 @@
     if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
   });
 
-  qualityRange.addEventListener('input', function () {
-    qualityValue.textContent = qualityRange.value;
-  });
-  [qualityRange, outFormat].forEach(function (el) {
-    el.addEventListener('change', function () {
-      if (files.some(function (f) { return !!f.resultBlob; })) {
-        clearResults();
-        renderList();
-        statusEl.textContent = 'Settings changed — click "Compress Images" again to apply them.';
+  /* Live size preview: jaise hi quality slider ghumta hai, har image ka
+     compressed size turant neeche update hota hai — taaki user apne target
+     size (20 KB / 50 KB / 100 KB) tak slider ghuma ke wahi ruk sake. */
+  var liveTimer = null;
+  var liveSeq = 0;
+
+  function scheduleLive(immediate) {
+    if (files.length === 0) return;
+    if (liveTimer) clearTimeout(liveTimer);
+    if (immediate) { runLive(false); return; }
+    liveTimer = setTimeout(function () { runLive(false); }, 250);
+  }
+
+  function runLive(finalSummary) {
+    if (files.length === 0) return;
+    var seq = ++liveSeq;
+    var mime = outFormat.value;
+    var quality = parseInt(qualityRange.value, 10) / 100;
+    statusEl.textContent = 'Updating sizes...';
+    var chain = Promise.resolve();
+    var totalOrig = 0, totalNew = 0, done = 0;
+    files.forEach(function (item) {
+      chain = chain.then(function () {
+        if (seq !== liveSeq) return; // slider phir ghum gaya — purana run roko
+        return compressOne(item, mime, quality).then(function (blob) {
+          if (seq !== liveSeq) return;
+          if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
+          item.resultBlob = blob;
+          item.resultUrl = URL.createObjectURL(blob);
+          item.resultName = resultName(item.file.name, mime);
+          item.error = false;
+          done++;
+          totalOrig += item.file.size;
+          totalNew += blob.size;
+          if (item.sizeEl) showResult(item);
+        }).catch(function () {
+          if (seq !== liveSeq) return;
+          item.error = true;
+          renderList();
+        });
+      });
+    });
+    chain.then(function () {
+      if (seq !== liveSeq) return;
+      refreshDownloadBtn();
+      if (done > 0) {
+        var msg = 'Live preview — quality ' + qualityRange.value + '%: ' + fmtSize(totalOrig) + ' → ' + fmtSize(totalNew) + '.';
+        if (finalSummary) msg = 'Done — ' + done + (done === 1 ? ' image' : ' images') + ' compressed. ' + msg;
+        statusEl.textContent = msg;
+      } else {
+        statusEl.textContent = 'None of the images could be read. Please try different files.';
       }
     });
+  }
+
+  qualityRange.addEventListener('input', function () {
+    qualityValue.textContent = qualityRange.value;
+    scheduleLive(false);
+  });
+  outFormat.addEventListener('change', function () {
+    scheduleLive(true);
   });
 
   function loadImage(url) {
@@ -177,7 +228,8 @@
   }
 
   function compressOne(item, mime, quality) {
-    return loadImage(item.url).then(function (img) {
+    var load = item.imgObj ? Promise.resolve(item.imgObj) : loadImage(item.url).then(function (img) { item.imgObj = img; return img; });
+    return load.then(function (img) {
       var canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
@@ -200,47 +252,7 @@
       statusEl.textContent = 'Please add at least one image first.';
       return;
     }
-    var mime = outFormat.value;
-    var quality = parseInt(qualityRange.value, 10) / 100;
-    convertBtn.disabled = true;
-    clearResults();
-    renderList();
-    statusEl.textContent = 'Compressing...';
-
-    var chain = Promise.resolve();
-    var done = 0, failed = 0, savedBytes = 0, totalOrig = 0;
-    files.forEach(function (item, idx) {
-      chain = chain.then(function () {
-        statusEl.textContent = 'Compressing image ' + (idx + 1) + ' of ' + files.length + '...';
-        return compressOne(item, mime, quality).then(function (blob) {
-          item.resultBlob = blob;
-          item.resultUrl = URL.createObjectURL(blob);
-          item.resultName = resultName(item.file.name, mime);
-          done++;
-          totalOrig += item.file.size;
-          savedBytes += Math.max(0, item.file.size - blob.size);
-          showResult(item);
-        }).catch(function () {
-          item.error = true;
-          failed++;
-          renderList();
-        });
-      });
-    });
-
-    chain.then(function () {
-      convertBtn.disabled = false;
-      refreshDownloadBtn();
-      if (done > 0) {
-        var msg = 'Done — ' + done + (done === 1 ? ' image' : ' images') + ' compressed.';
-        if (savedBytes > 0) msg += ' Total saved: ' + fmtSize(savedBytes) + ' of ' + fmtSize(totalOrig) + '.';
-        else msg += ' No size saved this time — try JPG or a lower quality.';
-        if (failed > 0) msg += ' ' + failed + ' could not be read and ' + (failed === 1 ? 'was' : 'were') + ' skipped.';
-        statusEl.textContent = msg;
-      } else {
-        statusEl.textContent = 'None of the images could be read. Please try different files.';
-      }
-    });
+    runLive(true);
   });
 
   downloadBtn.addEventListener('click', function () {
