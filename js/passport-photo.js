@@ -1,17 +1,79 @@
 /* ConvertZippy — Passport Photo Maker (runs fully in the browser, nothing is uploaded)
-   Builds a 4x6 inch sheet at 300 DPI with copies of the cropped photo placed
-   at the exact preset size, ready to print at 100% scale and cut. */
+   Builds a print sheet at 300 DPI (4x6 inch, or A4 when more copies need the
+   room) with exactly as many copies as the user selected, each at the exact
+   country preset size, ready to print at 100% scale and cut. */
 (function () {
+  /* Country sizes — research ke hisaab se duniya ke zyadatar passport/visa
+     photo sirf kuch standard sizes mein hote hain: 35×45 mm (UK, Schengen,
+     Japan, Korea, Australia...), 2×2 inch (India passport, USA), Canada
+     50×70, China 33×48, aur kuch khaas wale (Spain 26×32, Malaysia 35×50,
+     Hong Kong 40×50, UAE visa 43×55, Turkey 50×60, Brazil 50×70...). */
+  function S(wmm, hmm, label) { return { wmm: wmm, hmm: hmm, ratio: wmm / hmm, label: label }; }
+  var P3545 = S(35, 45, '35 × 45 mm');
+  var P2X2 = S(50.8, 50.8, '2 × 2 inch');
   var PRESETS = {
-    india3545: { wmm: 35, hmm: 45, ratio: 35 / 45, label: '35 × 45 mm' },
-    india2x2: { wmm: 50.8, hmm: 50.8, ratio: 1, label: '2 × 2 inch' },
-    usa2x2: { wmm: 50.8, hmm: 50.8, ratio: 1, label: '2 × 2 inch' },
-    uk3545: { wmm: 35, hmm: 45, ratio: 35 / 45, label: '35 × 45 mm' }
+    india3545: P3545,
+    india2x2: P2X2,
+    usa2x2: P2X2,
+    uk3545: P3545,
+    schengen3545: P3545,
+    germany3545: P3545,
+    france3545: P3545,
+    italy3545: P3545,
+    netherlands3545: P3545,
+    ireland3545: P3545,
+    spain2632: S(26, 32, '26 × 32 mm'),
+    australia3545: P3545,
+    newzealand3545: P3545,
+    japan3545: P3545,
+    japanvisa4545: S(45, 45, '45 × 45 mm'),
+    southkorea3545: P3545,
+    china3348: S(33, 48, '33 × 48 mm'),
+    canada5070: S(50, 70, '50 × 70 mm'),
+    canada3545: P3545,
+    singapore3545: P3545,
+    malaysia3550: S(35, 50, '35 × 50 mm'),
+    hongkong4050: S(40, 50, '40 × 50 mm'),
+    pakistan3545: P3545,
+    srilanka3545: P3545,
+    uae4355: S(43, 55, '43 × 55 mm'),
+    turkey5060: S(50, 60, '50 × 60 mm'),
+    brazil5070: S(50, 70, '50 × 70 mm'),
+    vietnam4060: S(40, 60, '40 × 60 mm'),
+    southafrica3545: P3545,
+    taiwan3545: P3545
   };
   var DPI = 300;
-  var SHEET_W = 1200; // 4 inch at 300 DPI
-  var SHEET_H = 1800; // 6 inch at 300 DPI
   var GAP = 24;       // small gap between copies, in pixels
+  /* Sheet pehle 4×6 inch pe try hoti hai; copies fit na hon to A4, phir bhi
+     na hon to exact-size ki custom sheet — taaki jitni copies select ki,
+     utni HI banein, kabhi kam nahi. (Purana bug: 2×2 inch pe 4×6 portrait
+     mein sirf 2 copies fit hoti thi, 8 select karne pe bhi 2 hi aati thi.) */
+  var SHEETS = [
+    { name: '4×6 inch', w: 1200, h: 1800 },
+    { name: '4×6 inch', w: 1800, h: 1200 },
+    { name: 'A4', w: 2480, h: 3508 },
+    { name: 'A4', w: 3508, h: 2480 }
+  ];
+
+  function pickSheet(pw, ph, want) {
+    for (var i = 0; i < SHEETS.length; i++) {
+      var s = SHEETS[i];
+      var cols = Math.floor((s.w + GAP) / (pw + GAP));
+      var rows = Math.floor((s.h + GAP) / (ph + GAP));
+      if (cols >= 1 && rows >= 1 && cols * rows >= want) {
+        return { name: s.name, w: s.w, h: s.h, cols: cols };
+      }
+    }
+    var cols2 = Math.ceil(Math.sqrt(want * pw / ph));
+    var rows2 = Math.ceil(want / cols2);
+    return {
+      name: 'custom-size',
+      w: cols2 * pw + (cols2 + 1) * GAP,
+      h: rows2 * ph + (rows2 + 1) * GAP,
+      cols: cols2
+    };
+  }
 
   var input = document.getElementById('toolFileInput');
   var dropBox = document.getElementById('toolDropBox');
@@ -168,24 +230,23 @@
       return;
     }
 
-    var cols = Math.max(1, Math.floor((SHEET_W + GAP) / (pw + GAP)));
-    var maxRows = Math.max(1, Math.floor((SHEET_H + GAP) / (ph + GAP)));
-    var capacity = cols * maxRows;
     var want = parseInt(copiesSelect.value, 10) || 4;
-    var place = Math.min(want, capacity);
+    var picked = pickSheet(pw, ph, want);
+    var cols = picked.cols;
+    var place = want; // hamesha exactly utni hi copies jitni select ki gayi hain
     var rowsUsed = Math.ceil(place / cols);
 
     var sheet = document.createElement('canvas');
-    sheet.width = SHEET_W;
-    sheet.height = SHEET_H;
+    sheet.width = picked.w;
+    sheet.height = picked.h;
     var ctx = sheet.getContext('2d');
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+    ctx.fillRect(0, 0, picked.w, picked.h);
 
     var totalW = cols * pw + (cols - 1) * GAP;
     var totalH = rowsUsed * ph + (rowsUsed - 1) * GAP;
-    var startX = Math.round((SHEET_W - totalW) / 2);
-    var startY = Math.round((SHEET_H - totalH) / 2);
+    var startX = Math.round((picked.w - totalW) / 2);
+    var startY = Math.round((picked.h - totalH) / 2);
 
     for (var i = 0; i < place; i++) {
       var col = i % cols;
@@ -205,12 +266,7 @@
       }
       sheetBlob = blob;
       downloadBtn.classList.add('show');
-      var msg = 'Done — ' + place + (place === 1 ? ' copy' : ' copies') + ' of ' + preset.label + ' placed on a 4×6 inch sheet. ';
-      if (place < want) {
-        msg += 'A 4×6 sheet fits only ' + capacity + (capacity === 1 ? ' copy' : ' copies') + ' at this size, so the sheet was filled with ' + place + '. ';
-      }
-      msg += 'Click "Download Photo Sheet", print it at 100% scale and cut along the photos.';
-      statusEl.textContent = msg;
+      statusEl.textContent = 'Done — all ' + place + (place === 1 ? ' copy' : ' copies') + ' of ' + preset.label + ' placed on a ' + picked.name + ' sheet. Click "Download Photo Sheet", print it on ' + picked.name + ' paper at 100% scale and cut along the photos.';
     }, 'image/jpeg', 0.95);
   });
 

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Passport Photo Maker — Passport Size Photo Online Free | ConvertZippy</title>
-<meta name="description" content="Make passport-size photos online for free — India 35×45 mm and 2×2 inch, USA 2×2 inch, UK 35×45 mm. Download a print-ready 4×6 sheet. Your photo is processed in your browser — nothing is uploaded.">
+<meta name="description" content="Make passport-size photos online for free — 30 country sizes including India, USA, UK, Schengen, Canada, China, Japan, Australia and more. Download a print-ready sheet with exactly the copies you choose. Your photo is processed in your browser — nothing is uploaded.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tool.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
-<link rel="stylesheet" href="css/passport-photo.css">
+<link rel="stylesheet" href="css/passport-photo.css?v=2">
 </head>
 <body>
 
@@ -99,7 +99,7 @@
 
   <section class="tool-head">
     <h1>Passport Photo Maker</h1>
-    <p class="tool-tagline">Turn a normal photo into a print-ready sheet of passport-size photos. Pick your country size, adjust the crop, and download a 4×6 inch sheet you can print anywhere — free, with no sign-up.</p>
+    <p class="tool-tagline">Turn a normal photo into a print-ready sheet of passport-size photos. Pick your country size from 30 countries, adjust the crop, and download a sheet with exactly your copies — free, with no sign-up.</p>
   </section>
 
   <section class="tool-box">
@@ -124,11 +124,37 @@
           <label for="presetSelect">Country / size</label>
           <select id="presetSelect">
             <option value="india3545" selected>India — 35 × 45 mm</option>
-            <option value="india2x2">India — 2 × 2 inch</option>
+            <option value="india2x2">India (Passport) — 2 × 2 inch</option>
             <option value="usa2x2">USA — 2 × 2 inch</option>
             <option value="uk3545">UK — 35 × 45 mm</option>
+            <option value="schengen3545">Schengen Visa (Europe) — 35 × 45 mm</option>
+            <option value="germany3545">Germany — 35 × 45 mm</option>
+            <option value="france3545">France — 35 × 45 mm</option>
+            <option value="italy3545">Italy — 35 × 45 mm</option>
+            <option value="netherlands3545">Netherlands — 35 × 45 mm</option>
+            <option value="ireland3545">Ireland — 35 × 45 mm</option>
+            <option value="spain2632">Spain — 26 × 32 mm</option>
+            <option value="australia3545">Australia — 35 × 45 mm</option>
+            <option value="newzealand3545">New Zealand — 35 × 45 mm</option>
+            <option value="japan3545">Japan — 35 × 45 mm</option>
+            <option value="japanvisa4545">Japan (Visa) — 45 × 45 mm</option>
+            <option value="southkorea3545">South Korea — 35 × 45 mm</option>
+            <option value="china3348">China — 33 × 48 mm</option>
+            <option value="canada5070">Canada (Passport) — 50 × 70 mm</option>
+            <option value="canada3545">Canada (Visa) — 35 × 45 mm</option>
+            <option value="singapore3545">Singapore — 35 × 45 mm</option>
+            <option value="malaysia3550">Malaysia — 35 × 50 mm</option>
+            <option value="hongkong4050">Hong Kong — 40 × 50 mm</option>
+            <option value="pakistan3545">Pakistan — 35 × 45 mm</option>
+            <option value="srilanka3545">Sri Lanka — 35 × 45 mm</option>
+            <option value="uae4355">UAE (Visa) — 43 × 55 mm</option>
+            <option value="turkey5060">Turkey — 50 × 60 mm</option>
+            <option value="brazil5070">Brazil — 50 × 70 mm</option>
+            <option value="vietnam4060">Vietnam — 40 × 60 mm</option>
+            <option value="southafrica3545">South Africa — 35 × 45 mm</option>
+            <option value="taiwan3545">Taiwan — 35 × 45 mm</option>
           </select>
-          <p class="setting-note">The exact photo size your application asks for. 35 × 45 mm is used for most Indian ID forms and the UK passport; Indian and US passport photos are 2 × 2 inch. Changing this adjusts the crop frame.</p>
+          <p class="setting-note">The exact photo size your application asks for. Most countries use 35 × 45 mm; India (passport) and the USA use 2 × 2 inch, Canada (passport) uses 50 × 70 mm and China uses 33 × 48 mm. Changing this adjusts the crop frame.</p>
         </div>
         <div class="setting">
           <label for="copiesSelect">Copies on the sheet</label>
@@ -136,8 +162,9 @@
             <option value="4" selected>4 copies</option>
             <option value="6">6 copies</option>
             <option value="8">8 copies</option>
+            <option value="12">12 copies</option>
           </select>
-          <p class="setting-note">How many photos are placed on one 4×6 inch sheet. A sheet only fits a limited number at bigger sizes — if your copies do not all fit, the tool fills the sheet and tells you how many were placed.</p>
+          <p class="setting-note">You always get exactly the copies you pick. If they do not fit on a 4×6 inch sheet, a bigger A4 sheet is used automatically — the result line tells you which sheet you got.</p>
         </div>
       </div>
     </div>
@@ -156,13 +183,13 @@
       <li><strong>Add your photo</strong> — click "Choose Photo" or drag and drop it into the box. A front-facing photo on a plain background works best.</li>
       <li><strong>Pick your country size</strong> — the crop frame adjusts to the exact size, like 35 × 45 mm or 2 × 2 inch.</li>
       <li><strong>Adjust the crop</strong> — drag and zoom so your face sits in the middle of the frame, head and shoulders visible.</li>
-      <li><strong>Click "Make Photo" and download</strong> — you get a 4×6 inch sheet with your copies, ready to print and cut.</li>
+      <li><strong>Click "Make Photo" and download</strong> — you get a sheet with all your copies (4×6 inch, or A4 when more room is needed), ready to print and cut.</li>
     </ol>
   </section>
 
   <section class="guide">
     <h2>How to print your passport photo sheet</h2>
-    <p>Your download is a standard 4×6 inch photo sheet at 300 DPI — the same size any photo studio prints every day. Print it on 4×6 photo paper at <strong>100% scale</strong> (also called "actual size"). This part matters: if the printer or shop stretches the sheet to "fit to page", the photos will come out the wrong size and can be rejected. At home, pick the 4×6 paper size in the print dialog and turn off any fit-to-page option. At a studio or print shop, just hand over the file and ask for a 4×6 print without resizing.</p>
+    <p>Your download is a photo sheet at 300 DPI — normally 4×6 inch, the size any photo studio prints every day. If you picked many copies or a big photo size, the sheet is A4 instead, so that <strong>every copy you selected fits</strong>; the result line always tells you which sheet you got. Print it on paper of that same size at <strong>100% scale</strong> (also called "actual size"). This part matters: if the printer or shop stretches the sheet to "fit to page", the photos will come out the wrong size and can be rejected. At home, pick the matching paper size in the print dialog and turn off any fit-to-page option. At a studio or print shop, just hand over the file and ask for a print of that sheet size without resizing.</p>
     <p>Once printed, let the sheet dry for a minute, then cut along the edges of each photo with scissors or a paper cutter, using the gaps between the copies as your guide. Cut just inside the edges so no white border is left on the finished photo.</p>
     <h3>Passport photo sizes by country</h3>
     <ul>
@@ -170,6 +197,10 @@
       <li><strong>India — 2 × 2 inch (51 × 51 mm):</strong> the official size for Indian passport applications.</li>
       <li><strong>USA — 2 × 2 inch (51 × 51 mm):</strong> the standard for US passport and visa photos.</li>
       <li><strong>UK — 35 × 45 mm:</strong> the standard size for UK passport photos.</li>
+      <li><strong>35 × 45 mm countries:</strong> the Schengen area (Germany, France, Italy, Netherlands and more), Ireland, Australia, New Zealand, Japan, South Korea, Singapore, Pakistan, Sri Lanka, South Africa, Taiwan and Canada (visa) all use this same size.</li>
+      <li><strong>Canada (passport) — 50 × 70 mm:</strong> the largest common passport photo size. Brazil uses the same size.</li>
+      <li><strong>China — 33 × 48 mm:</strong> the standard for Chinese passport and visa photos.</li>
+      <li><strong>Other sizes:</strong> Spain 26 × 32 mm, Malaysia 35 × 50 mm, Hong Kong 40 × 50 mm, UAE (visa) 43 × 55 mm, Japan (visa) 45 × 45 mm, Turkey 50 × 60 mm and Vietnam 40 × 60 mm are all in the list above.</li>
     </ul>
     <h3>Tips for a photo that gets accepted</h3>
     <p>Stand facing the camera with a plain, light-coloured wall behind you and even light on your face — daylight from a window works well. Keep a neutral expression, both eyes open, and no sunglasses or cap. Leave a little space above your head in the crop and keep your shoulders in the frame; most rejections happen because of shadows, a busy background, or a face that is cropped too tightly.</p>
@@ -191,7 +222,11 @@
     </div>
     <div class="faq-item">
       <h3>How do I print the photo sheet?</h3>
-      <p>Print the downloaded sheet on 4×6 inch photo paper at 100% scale (actual size) — at home, or at any photo studio or print shop. Then cut along the edges of each photo. Do not use "fit to page", as that changes the photo size.</p>
+      <p>Print the downloaded sheet at 100% scale (actual size) on paper of the same size as the sheet — 4×6 inch photo paper, or A4 when the result line says the sheet is A4 — at home, or at any photo studio or print shop. Then cut along the edges of each photo. Do not use "fit to page", as that changes the photo size.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I picked 8 copies — will I really get all 8?</h3>
+      <p>Yes. The sheet always contains exactly the number of copies you selected. If they cannot all fit on a 4×6 inch sheet at your photo size, an A4 sheet is used automatically, and the result line tells you which sheet was made.</p>
     </div>
     <div class="faq-item">
       <h3>Is my photo uploaded to a server?</h3>
@@ -299,6 +334,6 @@
 
 <script src="js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
-<script src="js/passport-photo.js"></script>
+<script src="js/passport-photo.js?v=2"></script>
 </body>
 </html>
