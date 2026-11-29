@@ -23,8 +23,11 @@ Agla step: Phase 1 — pehle image/PDF tool pages (user ke go-ahead ke baad).
 - **2026-11-29** — Footer final structure: pehli row 6 columns + dusri row 2 (Web Apps, Company), spacing FreeConvert reference image jaisi even spacing; format ConvertZippy ka — logo + intro + Contact Info upar, Company column mein. Commit `af80db3e`.
 - **2026-11-29** — 🔒 **HOMEPAGE LOCKED.** User ne localhost pe final homepage dekh ke "perfect hai" kaha aur homepage ko lock karne ko kaha. Design ab final hai.
 
+- **2026-11-29** — 🔒 **TOOL PAGE TEMPLATE LOCKED.** Template design (Image to PDF sample page ke saath) user ne approve kiya: breadcrumb, title + tagline, centered upload box, settings with explanations, Convert/Download buttons, privacy line, how-it-works, guide, FAQ, related tools + shared header/footer. User ki ek correction: upload box ka content (text + button) hamesha CENTER mein rahega. Template styles alag file `css/tool.css` mein hain — locked homepage ki `css/style.css` untouched hai.
+- **2026-11-29** — **Development shuru (Phase 1):** pehla working tool — **Image to PDF** (`image-to-pdf.html` + `js/image-to-pdf.js`). Browser-side conversion (jsPDF library), multiple images, order list + remove, page size/orientation/margin settings, drag & drop, PDF download. Koi server upload nahi.
+
 ## Chal raha hai 🔄
-- Phase 1: image/PDF tool pages — user ke go-ahead ka wait hai.
+- Phase 1: baaki image/PDF tools (PDF to Image, Image Compressor, JPG to PDF, HEIC to JPG, Image Resizer...) — ek-ek karke isi template pe.
 
 ## Agle steps ⏭️
 1. Domain convertzippy.com kharidna (pehle availability dobara check hogi).
