@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tool.css">
-<link rel="stylesheet" href="css/image-compressor.css?v=3">
+<link rel="stylesheet" href="css/image-compressor.css?v=4">
 </head>
 <body>
 
@@ -132,21 +132,6 @@
           <p class="setting-note">JPG works everywhere. WebP is usually the smallest in modern browsers. PNG keeps transparency and sharp edges, but photo files stay larger.</p>
         </div>
       </div>
-    </div>
-
-    <div class="live-preview" id="livePreview" hidden>
-      <h2 class="live-title">Live size preview</h2>
-      <p class="live-hint">Move the quality slider above — the new size of every photo updates here instantly, in KB. Most people compress because a form needs a photo under a fixed size, so just drag the slider until your photo goes under the size you need.</p>
-      <div class="target-row">
-        <span class="target-label">I need my photo under:</span>
-        <button type="button" class="btn-secondary btn-small target-btn" data-kb="20">20 KB</button>
-        <button type="button" class="btn-secondary btn-small target-btn" data-kb="50">50 KB</button>
-        <button type="button" class="btn-secondary btn-small target-btn" data-kb="100">100 KB</button>
-        <button type="button" class="btn-secondary btn-small target-btn" data-kb="200">200 KB</button>
-        <button type="button" class="btn-secondary btn-small target-btn" data-kb="">No limit</button>
-      </div>
-      <div class="live-rows" id="liveRows"></div>
-      <p class="live-total" id="liveTotal"></p>
     </div>
 
     <div class="tool-actions">
@@ -305,6 +290,6 @@
 
 <script src="js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="js/image-compressor.js?v=3"></script>
+<script src="js/image-compressor.js?v=4"></script>
 </body>
 </html>
