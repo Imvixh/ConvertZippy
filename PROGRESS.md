@@ -17,8 +17,12 @@ Ab sirf domain kharidna baaki hai, uske baad Phase 1 (Domain & Setup) shuru hoga
 - **2026-11-29** — GitHub connect ho gaya (user: Imvixh). User ne **ConvertZippy** public repository banayi aur Muse ko access diya, access verify ho gaya. README (final decisions) repo ki main branch pe push ho gaya — har push user ke approval ke baad hi hoga.
 - **2026-11-29** — TASKS.md (phase-wise poori task list) aur ye PROGRESS.md ready karke repo mein daale gaye.
 
+- **2026-11-29** — Domain convertzippy.com Hostinger se kharid liya gaya. Branding final: flat orange #E86A17, round logo badge (file → file), hover dropdown nav, bada footer with Contact Info + "Made with ❤ in India". Homepage preview user ko approved. Live Currency Converter tool bhi list mein add.
+- **2026-11-29** — User ka FINAL ads rule: kisi page pe koi ad slot/placeholder nahi — ads AdSense approval ke baad Auto Ads se apne aap aayenge. DESIGN.md §7 isi hisaab se rewrite.
+- **2026-11-29** — **Development shuru.** Homepage ka asli code ready: `index.html` + `css/style.css` + `js/main.js` (header + dropdown nav, hero + file box, tools grid, features, how-it-works, FAQ, bada footer). Koi ad slot nahi hai.
+
 ## Chal raha hai 🔄
-- Kuch nahi — building abhi shuru nahi hui, user ke "start" bolne ka wait hai.
+- Phase 1: homepage ke baad pehle image/PDF tools banana.
 
 ## Agle steps ⏭️
 1. Domain convertzippy.com kharidna (pehle availability dobara check hogi).
