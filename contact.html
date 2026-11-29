@@ -8,6 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tool.css">
+<link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
 
@@ -128,7 +129,31 @@
 
   <section class="guide">
     <h2>How to reach us</h2>
-    <p>The best way to contact ConvertZippy is by email. Our email address is listed in the <strong>Contact Info</strong> section in the footer at the bottom of every page of this website — please use the address shown there. (The address is published in the footer so that this page never carries an out-of-date copy.)</p>
+    <p>The best way to contact ConvertZippy is by email. Our email address is listed in the <strong>Contact Info</strong> section in the footer at the bottom of every page of this website — please use the address shown there. (The address is published in the footer so that this page never carries an out-of-date copy.) You can also use the form below to send us a message.</p>
+    <h2>Send us a message</h2>
+    <form class="contact-form" action="https://formsubmit.co/support.convertzippy@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New ConvertZippy contact query">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <div class="cf-field">
+        <label for="cfName">Name</label>
+        <input id="cfName" name="name" type="text" required>
+      </div>
+      <div class="cf-field">
+        <label for="cfEmail">Email</label>
+        <input id="cfEmail" name="email" type="email" required>
+      </div>
+      <div class="cf-field">
+        <label for="cfSubject">Subject</label>
+        <input id="cfSubject" name="subject" type="text" required>
+      </div>
+      <div class="cf-field">
+        <label for="cfMessage">Message</label>
+        <textarea id="cfMessage" name="message" rows="6" required></textarea>
+      </div>
+      <button type="submit" class="cf-submit">Send Message</button>
+    </form>
+    <p class="cf-note">Your message is delivered to our email through a form delivery service. Please do not send personal files — our tools never need them.</p>
     <h2>What to write about</h2>
     <h3>A tool is not working</h3>
     <p>If a tool fails or gives a wrong result, tell us the tool's name, what file or value you used, what you expected and what happened instead, and which browser and device you were on. That detail helps us reproduce and fix the problem quickly. Please do not send us your personal files — our tools run in your browser, and we never need your files to help you.</p>
@@ -152,8 +177,7 @@
     </div>
     <div class="footer-contact">
       <h4>Contact Info</h4>
-      <p>Email:</p>
-      <!-- Email address owner dega, tab yahi line mein add hoga. Abhi koi address nahi hai. -->
+      <p>Email: <a href="mailto:support.convertzippy@gmail.com">support.convertzippy@gmail.com</a></p>
     </div>
   </div>
   <div class="footer-grid">

@@ -1,0 +1,15 @@
+/* Contact page — form styles (matches the site's flat style and calculator inputs) */
+.contact-form{max-width:640px;margin:14px 0 6px;}
+.contact-form .cf-field{margin-bottom:14px;}
+.contact-form label{display:block;font-size:13.5px;font-weight:700;color:var(--heading);margin-bottom:5px;}
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea{width:100%;font-size:17px;padding:13px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--heading);box-sizing:border-box;line-height:1.4;font-family:inherit;}
+.contact-form textarea{resize:vertical;min-height:130px;}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--primary);}
+.contact-form .cf-submit{background:var(--primary);color:#fff;font-weight:700;font-size:15px;padding:12px 30px;border-radius:6px;cursor:pointer;border:none;}
+.contact-form .cf-submit:hover{background:#D25E12;}
+.cf-note{font-size:13px;color:#666;max-width:640px;margin:8px 0 4px;}
+@media (max-width:640px){
+  .contact-form input[type="text"],.contact-form input[type="email"],.contact-form textarea{font-size:16px;padding:12px;}
+}
