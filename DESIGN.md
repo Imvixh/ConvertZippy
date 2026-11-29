@@ -52,7 +52,9 @@ PDF `#B3402A` · Image `#2E7D6B` · Video `#3E5C8A` · Audio `#8A6D2F` · Docume
   - **Unit Converter:** Lbs to Kg · Kg to Lbs · Feet to Meters
   - **Web Apps:** Collage Maker · Image Resizer · Crop Image · Color Picker · Passport Photo Maker
   - **Company:** About Us · Contact · Privacy Policy · Terms of Service
-  Neeche bottom bar: © convertzippy.com + "Files are processed in your browser — nothing is uploaded." Mobile pe columns ek ke neeche ek stack honge. Footer har page pe same rahega.
+  - **Contact Info (alag bada block):** Email: support@convertzippy.com (domain email — banana/confirm karna baaki hai) · Contact page ka link · ek line: "Tool mein dikkat aaye to email karo, hum reply karenge." Koi phone number ya fake address nahi hoga.
+  Neeche bottom bar: © convertzippy.com + "Files are processed in your browser — nothing is uploaded." + **"Made with ❤ in India"** (user 2026-11-29 — "love" ki jagah dil (heart) ka sign hoga: *Made with [chhota flat red heart icon] in India*, bottom bar ke right side; heart ek simple flat SVG icon hoga, site ke flat style mein). Mobile pe columns ek ke neeche ek stack honge. Footer har page pe same rahega.
+- **Footer size (user 2026-11-29, homepage approve karte hue):** Footer bada/rahega — generous padding (upar-neeche ~40px), column headings 14px bold, links 13px, line-height zyada, taaki pura footer saaf aur bada dikhe, chhota compressed nahi. Homepage ka baaki design user ko perfect laga — footer ke alawa homepage mein koi change nahi.
 
 ## 6. Hover & Motion (simple, koi fancy effect nahi)
 - **Nav hover:** menu text orange ho jata hai, neeche 2px solid orange line slide karke aati hai, aur mega-menu **simple slide-down** (~200ms) se khulta hai.
