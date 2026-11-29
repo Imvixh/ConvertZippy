@@ -1,7 +1,7 @@
 /* ConvertZippy — Image Resizer (runs fully in the browser, nothing is uploaded)
-   Size ko 4 units mein de sakte ho: Pixels, Percent, Centimeters, Inches.
-   Centimeters/Inches ke liye Resolution (DPI) pixels mein badalta hai.
-   UI jaan-boojh ke simple rakha hai — Width, Height, beech mein Lock, bagal mein Unit. */
+   Sirf itna hai: Width, Height, beech mein Lock, bagal mein Unit (Pixels /
+   Percent / Centimeters / Inches) aur Format. Koi extra description nahi.
+   Centimeters/Inches fixed 72 DPI se pixels mein badalte hain. */
 (function () {
   var input = document.getElementById('toolFileInput');
   var dropBox = document.getElementById('toolDropBox');
@@ -14,9 +14,6 @@
   var lockBtn = document.getElementById('lockBtn');
   var lockText = document.getElementById('lockText');
   var unitSelect = document.getElementById('unitSelect');
-  var dpiInput = document.getElementById('dpiInput');
-  var unitNote = document.getElementById('unitNote');
-  var finalSizeNote = document.getElementById('finalSizeNote');
   var outFormat = document.getElementById('outFormat');
   var current = null; // {file, url, img, origW, origH}
   var curPxW = 0, curPxH = 0; // asal pixels mein current chosen size — saari units isi se banti hain
@@ -27,12 +24,7 @@
 
   var EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
-  var UNIT_NOTES = {
-    pixels: 'Pixels is the normal unit for photos on a phone or computer. The lock is ON, so type only the Width — the Height will change itself and your photo will never look stretched.',
-    percent: 'Percent means "how much of the original photo". 50% = half size, 25% = quarter size. Type the Width — with the lock ON, the Height follows on its own.',
-    cm: 'Centimeters are used for printing and for forms that ask a photo size in cm. Type the Width in cm — with the lock ON, the Height follows on its own. Resolution (DPI) below decides how many pixels each cm becomes.',
-    inches: 'Inches are used for printing and for forms that ask a photo size in inches (like a 2 × 2 inch photo). Type the Width in inches — with the lock ON, the Height follows on its own. Resolution (DPI) below decides how many pixels each inch becomes.'
-  };
+  var DPI = 72; // cm/inch ko pixels mein badalne ke liye fixed standard value — UI simple rakhne ke liye koi alag box nahi hai
 
   function fmtSize(bytes) {
     if (bytes < 1024) return bytes + ' B';
@@ -40,17 +32,12 @@
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
-  function dpi() {
-    var d = parseFloat(dpiInput.value);
-    return (d && d > 0) ? d : 72;
-  }
-
   function pxToUnit(px, isWidth) {
     if (!current) return px;
     var unit = unitSelect.value;
     if (unit === 'percent') return px / (isWidth ? current.origW : current.origH) * 100;
-    if (unit === 'cm') return px / dpi() * 2.54;
-    if (unit === 'inches') return px / dpi();
+    if (unit === 'cm') return px / DPI * 2.54;
+    if (unit === 'inches') return px / DPI;
     return px;
   }
 
@@ -58,8 +45,8 @@
     if (!current) return val;
     var unit = unitSelect.value;
     if (unit === 'percent') return val / 100 * (isWidth ? current.origW : current.origH);
-    if (unit === 'cm') return val / 2.54 * dpi();
-    if (unit === 'inches') return val * dpi();
+    if (unit === 'cm') return val / 2.54 * DPI;
+    if (unit === 'inches') return val * DPI;
     return val;
   }
 
@@ -72,21 +59,6 @@
   function displayFromPx() {
     widthInput.value = fmtUnit(pxToUnit(curPxW, true));
     heightInput.value = fmtUnit(pxToUnit(curPxH, false));
-    updateFinalNote();
-  }
-
-  function updateFinalNote() {
-    if (!current || curPxW < 1 || curPxH < 1) { finalSizeNote.hidden = true; return; }
-    finalSizeNote.hidden = false;
-    finalSizeNote.textContent = 'Your new photo will be: ' + Math.round(curPxW) + ' × ' + Math.round(curPxH) + ' pixels' +
-      (unitSelect.value === 'pixels' ? '' : '  (converted from ' + widthInput.value + ' × ' + heightInput.value + ' ' + unitSelect.options[unitSelect.selectedIndex].text + ')');
-  }
-
-  function updateUnitUI() {
-    var unit = unitSelect.value;
-    dpiInput.disabled = !(unit === 'cm' || unit === 'inches');
-    unitNote.textContent = UNIT_NOTES[unit];
-    updateFinalNote();
   }
 
   function invalidateResult() {
@@ -129,7 +101,6 @@
       widthInput.value = '';
       heightInput.value = '';
       statusEl.textContent = '';
-      finalSizeNote.hidden = true;
       renderRow();
     });
     row.appendChild(img);
@@ -157,9 +128,8 @@
       curPxW = current.origW;
       curPxH = current.origH;
       unitSelect.value = 'pixels';
-      updateUnitUI();
       displayFromPx();
-      statusEl.textContent = 'Photo added — its size is ' + current.origW + ' × ' + current.origH + ' pixels. Now just type the new Width (Height will follow), then click "Resize Image".';
+      statusEl.textContent = 'Original size: ' + current.origW + ' × ' + current.origH + ' px.';
       renderRow();
     }).catch(function () {
       URL.revokeObjectURL(url);
@@ -200,26 +170,24 @@
     invalidateResult();
     if (!current) return;
     var v = parseFloat(widthInput.value);
-    if (!(v > 0)) { updateFinalNote(); return; }
+    if (!(v > 0)) return;
     curPxW = unitToPx(v, true);
     if (locked) {
       curPxH = curPxW * current.origH / current.origW;
       heightInput.value = fmtUnit(pxToUnit(curPxH, false));
     }
-    updateFinalNote();
   });
 
   heightInput.addEventListener('input', function () {
     invalidateResult();
     if (!current) return;
     var v = parseFloat(heightInput.value);
-    if (!(v > 0)) { updateFinalNote(); return; }
+    if (!(v > 0)) return;
     curPxH = unitToPx(v, false);
     if (locked) {
       curPxW = curPxH * current.origW / current.origH;
       widthInput.value = fmtUnit(pxToUnit(curPxW, true));
     }
-    updateFinalNote();
   });
 
   lockBtn.addEventListener('click', function () {
@@ -227,44 +195,11 @@
     lockBtn.classList.toggle('locked', locked);
     lockBtn.setAttribute('aria-pressed', locked ? 'true' : 'false');
     lockText.textContent = locked ? 'Locked' : 'Unlocked';
-    statusEl.textContent = locked
-      ? 'Lock ON — change one side, the other side changes itself. Your photo will not look stretched.'
-      : 'Lock OFF — you can type Width and Height separately. Careful: a wrong pair can make the photo look stretched.';
   });
 
   unitSelect.addEventListener('change', function () {
     invalidateResult();
-    updateUnitUI();
-    if (current) displayFromPx(); // wahi asal size, bas nayi unit mein dikhao — koi conversion loss nahi
-  });
-
-  dpiInput.addEventListener('input', function () {
-    invalidateResult();
-    if (!current) return;
-    if (unitSelect.value === 'cm' || unitSelect.value === 'inches') {
-      // Displayed cm/inch wahi rehte hain, DPI badalne se unke pixels badal jate hain
-      var w = parseFloat(widthInput.value), h = parseFloat(heightInput.value);
-      if (w > 0) curPxW = unitToPx(w, true);
-      if (h > 0) curPxH = unitToPx(h, false);
-      updateFinalNote();
-    }
-  });
-
-  document.querySelectorAll('.pct-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!current) {
-        statusEl.textContent = 'Please add a photo first.';
-        return;
-      }
-      invalidateResult();
-      var pct = parseInt(btn.getAttribute('data-pct'), 10);
-      unitSelect.value = 'percent';
-      updateUnitUI();
-      curPxW = Math.max(1, Math.round(current.origW * pct / 100));
-      curPxH = Math.max(1, Math.round(current.origH * pct / 100));
-      displayFromPx();
-      statusEl.textContent = 'Size set to ' + pct + '% — ' + Math.round(curPxW) + ' × ' + Math.round(curPxH) + ' pixels. Now click "Resize Image".';
-    });
+    if (current) displayFromPx(); // wahi asal size, bas nayi unit mein dikhao
   });
 
   outFormat.addEventListener('change', invalidateResult);
@@ -305,7 +240,7 @@
       resultUrl = URL.createObjectURL(blob);
       resultName = current.file.name.replace(/\.[^.]+$/, '') + '-resized-' + w + 'x' + h + (EXT[mime] || '.jpg');
       downloadBtn.classList.add('show');
-      statusEl.textContent = 'Done — new size ' + w + ' × ' + h + ' pixels, file size ' + fmtSize(blob.size) + ' (was ' + fmtSize(current.file.size) + '). Click "Download Resized Image".';
+      statusEl.textContent = 'Done — ' + w + ' × ' + h + ' px · ' + fmtSize(blob.size);
     }, mime, 0.92);
   });
 
@@ -319,5 +254,4 @@
     a.remove();
   });
 
-  updateUnitUI();
 })();

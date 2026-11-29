@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tool.css">
-<link rel="stylesheet" href="css/image-resizer.css?v=3">
+<link rel="stylesheet" href="css/image-resizer.css?v=5">
 </head>
 <body>
 
@@ -113,13 +113,12 @@
 
     <div class="settings">
       <h2>Choose new size and format</h2>
-      <p class="settings-intro">Just 3 easy steps: <strong>1.</strong> Add your photo above &nbsp;→&nbsp; <strong>2.</strong> Type the new Width and Height &nbsp;→&nbsp; <strong>3.</strong> Click the blue Resize button below. That's it.</p>
       <div class="size-grid">
         <div class="setting size-field">
           <label for="widthInput">Width</label>
           <input type="number" id="widthInput" min="0" step="any" placeholder="e.g. 800">
         </div>
-        <button type="button" class="lock-btn locked" id="lockBtn" aria-pressed="true" title="Lock is ON: change Width, Height changes itself so the photo never looks stretched. Click to unlock.">
+        <button type="button" class="lock-btn locked" id="lockBtn" aria-pressed="true" title="Lock on: change Width, Height changes itself. Click to unlock.">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z" fill="currentColor"/></svg>
           <span class="lock-text" id="lockText">Locked</span>
         </button>
@@ -136,38 +135,15 @@
             <option value="inches">Inches</option>
           </select>
         </div>
-      </div>
-      <p class="setting-note size-note" id="unitNote">Pixels is the normal unit for photos on a phone or computer. The lock is ON, so type only the Width — the Height will change itself and your photo will never look stretched.</p>
-      <div class="setting-row">
-        <div class="setting">
-          <label for="dpiInput">Resolution (DPI)</label>
-          <div class="dpi-wrap">
-            <input type="number" id="dpiInput" min="1" value="72" disabled>
-            <span class="dpi-suffix">DPI</span>
-          </div>
-          <p class="setting-note">You only need this when you pick Centimeters or Inches above — it converts that size into pixels. For normal screen use, 72 is fine. For printing, people use 300.</p>
-        </div>
-        <div class="setting">
-          <label>Make it smaller in one click</label>
-          <div class="pct-buttons">
-            <button type="button" class="btn-secondary btn-small pct-btn" data-pct="25">25%</button>
-            <button type="button" class="btn-secondary btn-small pct-btn" data-pct="50">50%</button>
-            <button type="button" class="btn-secondary btn-small pct-btn" data-pct="75">75%</button>
-            <button type="button" class="btn-secondary btn-small pct-btn" data-pct="100">100%</button>
-          </div>
-          <p class="setting-note">No typing needed — tap 50% and the photo becomes half its size. Best when a form just says "make it smaller".</p>
-        </div>
-        <div class="setting">
-          <label for="outFormat">Output format</label>
+        <div class="setting size-field">
+          <label for="outFormat">Format</label>
           <select id="outFormat">
             <option value="image/jpeg" selected>JPG</option>
             <option value="image/png">PNG</option>
             <option value="image/webp">WebP</option>
           </select>
-          <p class="setting-note">JPG is the safe choice for photos. PNG keeps transparency and sharp edges. WebP gives the smallest files in modern browsers.</p>
         </div>
       </div>
-      <p class="final-size" id="finalSizeNote" hidden></p>
     </div>
 
     <div class="tool-actions">
@@ -182,7 +158,7 @@
     <h2>How to resize an image</h2>
     <ol class="how-steps">
       <li><strong>Add your image</strong> — click "Choose Image" or drag and drop it into the box. Its current size in pixels is filled in for you.</li>
-      <li><strong>Set the new size</strong> — type a width or height, or use a quick-scale button like 50%. You can measure in Pixels, Percent, Centimeters or Inches — pick whichever your form asks for. With the lock on, the other side follows on its own.</li>
+      <li><strong>Set the new size</strong> — type a width or height, in Pixels, Percent, Centimeters or Inches. With the lock on, the other side follows on its own.</li>
       <li><strong>Click "Resize Image"</strong> — the new version is created right here in your browser, in a second or two.</li>
       <li><strong>Download the resized image</strong> — save it to your device. Nothing was uploaded at any point.</li>
     </ol>
@@ -325,6 +301,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/image-resizer.js?v=3"></script>
+<script src="js/image-resizer.js?v=5"></script>
 </body>
 </html>

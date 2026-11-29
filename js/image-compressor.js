@@ -1,16 +1,23 @@
-/* ConvertZippy — Image Compressor (runs fully in the browser, nothing is uploaded) */
+/* ConvertZippy — Image Compressor (runs fully in the browser, nothing is uploaded)
+   Simple rakha hai (user ki requirement): EK hi image ek baar mein.
+   Photo ka asal size uske naam ke neeche dikhta hai, aur quality slider ke
+   just neeche bhi wahi line hai — slider ghumate hi naya KB size wahan badal
+   jata hai. Jis size pe roko, Download dabate hi wahi file milti hai. */
 (function () {
   var input = document.getElementById('toolFileInput');
   var dropBox = document.getElementById('toolDropBox');
   var listEl = document.getElementById('fileList');
-  var addMoreWrap = document.getElementById('addMoreWrap');
   var convertBtn = document.getElementById('convertBtn');
   var downloadBtn = document.getElementById('downloadBtn');
   var statusEl = document.getElementById('toolStatus');
   var qualityRange = document.getElementById('qualityRange');
   var qualityValue = document.getElementById('qualityValue');
+  var qualitySize = document.getElementById('qualitySize');
   var outFormat = document.getElementById('outFormat');
-  var files = []; // {file, url, resultBlob, resultUrl, resultName, row refs}
+  var current = null; // {file, url, img}
+  var resultBlob = null;
+  var resultUrl = null;
+  var resultName = null;
 
   var EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
@@ -20,122 +27,150 @@
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
-  function resultName(name, mime) {
-    var base = name.replace(/\.[^.]+$/, '');
-    return base + '-compressed' + (EXT[mime] || '.jpg');
-  }
-
-  function renderList() {
-    listEl.innerHTML = '';
-    files.forEach(function (item, idx) {
-      var row = document.createElement('div');
-      row.className = 'file-row';
-      var img = document.createElement('img');
-      img.src = item.url;
-      img.alt = '';
-      var info = document.createElement('div');
-      var name = document.createElement('div');
-      name.className = 'file-name';
-      name.textContent = item.file.name;
-      var size = document.createElement('div');
-      size.className = 'file-size';
-      size.textContent = fmtSize(item.file.size);
-      info.appendChild(name);
-      info.appendChild(size);
-      row.appendChild(img);
-      row.appendChild(info);
-
-      var dl = document.createElement('a');
-      dl.className = 'file-download';
-      dl.textContent = 'Download';
-      dl.style.display = 'none';
-      row.appendChild(dl);
-
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'file-remove';
-      rm.textContent = 'Remove';
-      rm.addEventListener('click', function () {
-        URL.revokeObjectURL(item.url);
-        if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
-        files.splice(idx, 1);
-        renderList();
-        refreshDownloadBtn();
-      });
-      row.appendChild(rm);
-
-      item.sizeEl = size;
-      item.dlEl = dl;
-      listEl.appendChild(row);
-
-      if (item.resultBlob) showResult(item);
-      if (item.error) {
-        size.innerHTML = '';
-        var err = document.createElement('span');
-        err.className = 'save-error';
-        err.textContent = 'Could not read this image — it was skipped.';
-        size.appendChild(err);
-      }
-    });
-    listEl.classList.toggle('show', files.length > 0);
-    addMoreWrap.style.display = files.length > 0 ? 'block' : 'none';
-  }
-
-  function showResult(item) {
-    var orig = item.file.size;
-    var now = item.resultBlob.size;
-    item.sizeEl.innerHTML = '';
-    item.sizeEl.appendChild(document.createTextNode(fmtSize(orig) + ' → ' + fmtSize(now) + ' '));
-    var tag = document.createElement('span');
-    if (now < orig) {
-      var pct = Math.round((1 - now / orig) * 100);
-      tag.className = 'save-good';
-      tag.textContent = '(' + pct + '% smaller)';
-    } else {
-      tag.className = 'save-bad';
-      tag.textContent = '(no smaller — try JPG or a lower quality)';
-    }
-    item.sizeEl.appendChild(tag);
-    item.dlEl.href = item.resultUrl;
-    item.dlEl.setAttribute('download', item.resultName);
-    item.dlEl.style.display = '';
-  }
-
-  function refreshDownloadBtn() {
-    var any = files.some(function (f) { return !!f.resultBlob; });
-    downloadBtn.classList.toggle('show', any);
-  }
-
-  function clearResults() {
-    files.forEach(function (item) {
-      if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
-      item.resultBlob = null;
-      item.resultUrl = null;
-      item.resultName = null;
-      item.error = false;
-    });
+  function clearResult() {
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    resultBlob = null;
+    resultUrl = null;
+    resultName = null;
     downloadBtn.classList.remove('show');
   }
 
-  function addFiles(fileList) {
-    var added = 0;
-    Array.prototype.forEach.call(fileList, function (f) {
-      if (f.type && f.type.indexOf('image/') === 0) {
-        files.push({ file: f, url: URL.createObjectURL(f), resultBlob: null, resultUrl: null, resultName: null, error: false });
-        added++;
-      }
-    });
-    if (added > 0) {
-      statusEl.textContent = added + (added === 1 ? ' image' : ' images') + ' added. Total: ' + files.length + '.';
-    } else if (fileList.length > 0) {
-      statusEl.textContent = 'Please choose image files (JPG, PNG, WebP...).';
+  function showSize() {
+    if (!current) { qualitySize.hidden = true; return; }
+    qualitySize.hidden = false;
+    qualitySize.innerHTML = '';
+    if (resultBlob) {
+      qualitySize.appendChild(document.createTextNode(fmtSize(current.file.size) + ' → '));
+      var now = document.createElement('span');
+      now.className = 'qs-new';
+      now.textContent = fmtSize(resultBlob.size);
+      qualitySize.appendChild(now);
+    } else {
+      qualitySize.textContent = fmtSize(current.file.size) + ' → …';
     }
-    renderList();
-    if (added > 0) scheduleLive(true);
+    var sizeEl = document.getElementById('fileSizeLine');
+    if (sizeEl) {
+      if (resultBlob) {
+        sizeEl.innerHTML = '';
+        sizeEl.appendChild(document.createTextNode(fmtSize(current.file.size) + ' → ' + fmtSize(resultBlob.size) + ' '));
+        var tag = document.createElement('span');
+        if (resultBlob.size < current.file.size) {
+          tag.className = 'save-good';
+          tag.textContent = '(' + Math.round((1 - resultBlob.size / current.file.size) * 100) + '% smaller)';
+        } else {
+          tag.className = 'save-bad';
+          tag.textContent = '(no smaller — try a lower quality)';
+        }
+        sizeEl.appendChild(tag);
+      } else {
+        sizeEl.textContent = fmtSize(current.file.size);
+      }
+    }
+  }
+
+  function renderRow() {
+    listEl.innerHTML = '';
+    if (!current) { listEl.classList.remove('show'); return; }
+    var row = document.createElement('div');
+    row.className = 'file-row';
+    var img = document.createElement('img');
+    img.src = current.url;
+    img.alt = '';
+    var info = document.createElement('div');
+    var name = document.createElement('div');
+    name.className = 'file-name';
+    name.textContent = current.file.name;
+    var size = document.createElement('div');
+    size.className = 'file-size';
+    size.id = 'fileSizeLine';
+    size.textContent = fmtSize(current.file.size);
+    info.appendChild(name);
+    info.appendChild(size);
+    var rm = document.createElement('button');
+    rm.type = 'button';
+    rm.className = 'file-remove';
+    rm.textContent = 'Remove';
+    rm.addEventListener('click', function () {
+      URL.revokeObjectURL(current.url);
+      current = null;
+      clearResult();
+      statusEl.textContent = '';
+      renderRow();
+      showSize();
+    });
+    row.appendChild(img);
+    row.appendChild(info);
+    row.appendChild(rm);
+    listEl.appendChild(row);
+    listEl.classList.add('show');
+  }
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  var timer = null;
+  var seq = 0;
+  function schedule(immediate) {
+    if (!current) return;
+    if (timer) clearTimeout(timer);
+    if (immediate) { compress(); return; }
+    timer = setTimeout(compress, 200);
+  }
+
+  function compress() {
+    if (!current) return;
+    var mySeq = ++seq;
+    var mime = outFormat.value;
+    var quality = parseInt(qualityRange.value, 10) / 100;
+    var img = current.img;
+    var canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    var ctx = canvas.getContext('2d');
+    if (mime === 'image/jpeg') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, 0, 0);
+    canvas.toBlob(function (blob) {
+      if (mySeq !== seq || !current || !blob) return;
+      clearResult();
+      resultBlob = blob;
+      resultUrl = URL.createObjectURL(blob);
+      resultName = current.file.name.replace(/\.[^.]+$/, '') + '-compressed' + (EXT[mime] || '.jpg');
+      downloadBtn.classList.add('show');
+      showSize();
+    }, mime, quality);
+  }
+
+  function setImage(file) {
+    if (current) URL.revokeObjectURL(current.url);
+    clearResult();
+    var url = URL.createObjectURL(file);
+    loadImage(url).then(function (img) {
+      current = { file: file, url: url, img: img };
+      renderRow();
+      showSize();
+      statusEl.textContent = '';
+      schedule(true);
+    }).catch(function () {
+      URL.revokeObjectURL(url);
+      statusEl.textContent = 'That file could not be read as an image. Please try a JPG, PNG or WebP file.';
+    });
   }
 
   input.addEventListener('change', function () {
-    addFiles(input.files);
+    if (input.files && input.files[0]) {
+      var f = input.files[0];
+      if (f.type && f.type.indexOf('image/') === 0) setImage(f);
+      else statusEl.textContent = 'Please choose an image file (JPG, PNG, WebP...).';
+    }
     input.value = '';
   });
 
@@ -152,147 +187,34 @@
     });
   });
   dropBox.addEventListener('drop', function (e) {
-    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      var f = e.dataTransfer.files[0];
+      if (f.type && f.type.indexOf('image/') === 0) setImage(f);
+      else statusEl.textContent = 'Please drop an image file (JPG, PNG, WebP...).';
+    }
   });
-
-  /* Simple behaviour (user ki requirement): photo ka asal size pehle se uske
-     naam ke neeche dikhta hai; quality slider ghumate hi wahi chhoti si line
-     mein naya KB size turant badal jata hai. Koi alag panel/section nahi hai.
-     Jis size pe roko, Download dabate hi wahi size ki file milti hai. */
-  var liveTimer = null;
-  var liveSeq = 0;
-
-  function scheduleLive(immediate) {
-    if (files.length === 0) return;
-    if (liveTimer) clearTimeout(liveTimer);
-    if (immediate) { runLive(false); return; }
-    liveTimer = setTimeout(function () { runLive(false); }, 250);
-  }
-
-  function runLive(finalSummary) {
-    if (files.length === 0) return;
-    var seq = ++liveSeq;
-    var mime = outFormat.value;
-    var quality = parseInt(qualityRange.value, 10) / 100;
-    statusEl.textContent = 'Updating sizes...';
-    var chain = Promise.resolve();
-    var totalOrig = 0, totalNew = 0, done = 0;
-    files.forEach(function (item) {
-      chain = chain.then(function () {
-        if (seq !== liveSeq) return; // slider phir ghum gaya — purana run roko
-        return compressOne(item, mime, quality).then(function (blob) {
-          if (seq !== liveSeq) return;
-          if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
-          item.resultBlob = blob;
-          item.resultUrl = URL.createObjectURL(blob);
-          item.resultName = resultName(item.file.name, mime);
-          item.error = false;
-          done++;
-          totalOrig += item.file.size;
-          totalNew += blob.size;
-          if (item.sizeEl) showResult(item);
-        }).catch(function () {
-          if (seq !== liveSeq) return;
-          item.error = true;
-          renderList();
-        });
-      });
-    });
-    chain.then(function () {
-      if (seq !== liveSeq) return;
-      refreshDownloadBtn();
-      if (done > 0) {
-        var msg = fmtSize(totalOrig) + ' → ' + fmtSize(totalNew) + ' at ' + qualityRange.value + '% quality.';
-        if (finalSummary) msg = 'Done — ' + done + (done === 1 ? ' image' : ' images') + ' compressed. ' + msg;
-        statusEl.textContent = msg;
-      } else {
-        statusEl.textContent = 'None of the images could be read. Please try different files.';
-      }
-    });
-  }
 
   qualityRange.addEventListener('input', function () {
     qualityValue.textContent = qualityRange.value;
-    scheduleLive(false);
+    schedule(false);
   });
-  outFormat.addEventListener('change', function () {
-    scheduleLive(true);
-  });
-
-  function loadImage(url) {
-    return new Promise(function (resolve, reject) {
-      var img = new Image();
-      img.onload = function () { resolve(img); };
-      img.onerror = reject;
-      img.src = url;
-    });
-  }
-
-  function compressOne(item, mime, quality) {
-    var load = item.imgObj ? Promise.resolve(item.imgObj) : loadImage(item.url).then(function (img) { item.imgObj = img; return img; });
-    return load.then(function (img) {
-      var canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      var ctx = canvas.getContext('2d');
-      if (mime === 'image/jpeg') {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.drawImage(img, 0, 0);
-      return new Promise(function (resolve, reject) {
-        canvas.toBlob(function (blob) {
-          if (blob) resolve(blob); else reject(new Error('encode failed'));
-        }, mime, quality);
-      });
-    });
-  }
+  outFormat.addEventListener('change', function () { schedule(true); });
 
   convertBtn.addEventListener('click', function () {
-    if (files.length === 0) {
-      statusEl.textContent = 'Please add at least one image first.';
+    if (!current) {
+      statusEl.textContent = 'Please add an image first.';
       return;
     }
-    runLive(true);
+    compress();
   });
 
   downloadBtn.addEventListener('click', function () {
-    var ready = files.filter(function (f) { return !!f.resultBlob; });
-    if (ready.length === 0) return;
-    if (ready.length === 1) {
-      ready[0].dlEl.click();
-      return;
-    }
-    if (window.JSZip) {
-      statusEl.textContent = 'Preparing your ZIP file...';
-      var zip = new window.JSZip();
-      var used = {};
-      ready.forEach(function (item) {
-        var name = item.resultName;
-        if (used[name]) {
-          var n = 2;
-          while (used[name.replace(/(\.[^.]+)$/, '-' + n + '$1')]) n++;
-          name = name.replace(/(\.[^.]+)$/, '-' + n + '$1');
-        }
-        used[name] = true;
-        zip.file(name, item.resultBlob);
-      });
-      zip.generateAsync({ type: 'blob' }).then(function (blob) {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'convertzippy-compressed-images.zip';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-        statusEl.textContent = 'Your ZIP file is downloading.';
-      }).catch(function () {
-        statusEl.textContent = 'ZIP failed — downloading the images one by one instead.';
-        ready.forEach(function (item) { item.dlEl.click(); });
-      });
-    } else {
-      statusEl.textContent = 'Downloading the images one by one.';
-      ready.forEach(function (item) { item.dlEl.click(); });
-    }
+    if (!resultBlob) return;
+    var a = document.createElement('a');
+    a.href = resultUrl;
+    a.download = resultName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 })();

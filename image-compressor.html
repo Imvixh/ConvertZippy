@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Image Compressor — Reduce JPG, PNG, WebP Size Online Free | ConvertZippy</title>
-<meta name="description" content="Compress JPG, PNG and WebP images online for free. Choose a quality, see exactly how much smaller each file gets, and download images individually or as a ZIP. Files are processed in your browser — nothing is uploaded.">
+<meta name="description" content="Compress one JPG, PNG or WebP image online for free. Move the quality slider and watch the file size in KB go down right under the slider, then download the image at exactly that size. Files are processed in your browser — nothing is uploaded.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tool.css">
-<link rel="stylesheet" href="css/image-compressor.css?v=4">
+<link rel="stylesheet" href="css/image-compressor.css?v=5">
 </head>
 <body>
 
@@ -98,21 +98,18 @@
 
   <section class="tool-head">
     <h1>Image Compressor</h1>
-    <p class="tool-tagline">Reduce the file size of JPG, PNG and WebP images so they upload faster and take up less space. Pick a quality, compress, and download — free, with no sign-up.</p>
+    <p class="tool-tagline">Reduce the file size of one JPG, PNG or WebP image so it uploads faster and takes up less space. Pick a quality, watch the size go down, and download — free, with no sign-up.</p>
   </section>
 
   <section class="tool-box">
     <div class="drop-box" id="toolDropBox">
-      <p class="drop-text">Drop your images here, or</p>
-      <label class="btn-primary" for="toolFileInput">Choose Images</label>
-      <input type="file" id="toolFileInput" accept="image/*" multiple hidden>
-      <p class="drop-note">JPG, PNG, WebP and more — you can compress several images in one go.</p>
+      <p class="drop-text">Drop your image here, or</p>
+      <label class="btn-primary" for="toolFileInput">Choose Image</label>
+      <input type="file" id="toolFileInput" accept="image/*" hidden>
+      <p class="drop-note">JPG, PNG, WebP and more — one image at a time.</p>
     </div>
 
     <div class="file-list" id="fileList"></div>
-    <p class="add-more" id="addMoreWrap" style="display:none;">
-      <label class="btn-secondary" for="toolFileInput">+ Add more images</label>
-    </p>
 
     <div class="settings">
       <h2>Compression Settings</h2>
@@ -120,7 +117,7 @@
         <div class="setting">
           <label for="qualityRange">Quality — <span id="qualityValue">80</span>%</label>
           <input type="range" id="qualityRange" min="10" max="100" value="80" step="1">
-          <p class="setting-note">Higher quality keeps more detail but makes a bigger file. The size under each image updates <strong>live</strong> as you move this slider — drag it down until the image is under the size you need. Many online forms ask for a photo under 20 KB, 50 KB or 100 KB.</p>
+          <p class="quality-size" id="qualitySize" hidden></p>
         </div>
         <div class="setting">
           <label for="outFormat">Output format</label>
@@ -129,14 +126,13 @@
             <option value="image/webp">WebP</option>
             <option value="image/png">PNG</option>
           </select>
-          <p class="setting-note">JPG works everywhere. WebP is usually the smallest in modern browsers. PNG keeps transparency and sharp edges, but photo files stay larger.</p>
         </div>
       </div>
     </div>
 
     <div class="tool-actions">
-      <button class="btn-convert" id="convertBtn" type="button">Compress Images</button>
-      <button class="btn-download" id="downloadBtn" type="button">Download All (ZIP)</button>
+      <button class="btn-convert" id="convertBtn" type="button">Compress Image</button>
+      <button class="btn-download" id="downloadBtn" type="button">Download Compressed Image</button>
       <span class="tool-status" id="toolStatus"></span>
     </div>
     <p class="privacy-note"><strong>Your privacy:</strong> this tool works entirely in your browser. Your images are never uploaded to a server — they stay on your device from start to finish.</p>
@@ -145,10 +141,10 @@
   <section class="how">
     <h2>How to compress images</h2>
     <ol class="how-steps">
-      <li><strong>Add your images</strong> — click "Choose Images" or drag and drop them into the box. You can add several at once.</li>
-      <li><strong>Pick a quality and format</strong> — the slider controls how much the file shrinks. 80% is a safe starting point for photos.</li>
-      <li><strong>Click "Compress Images"</strong> — each image is re-saved at your chosen quality, right here in your browser.</li>
-      <li><strong>Download your images</strong> — save them one by one from the list, or grab everything together with "Download All (ZIP)".</li>
+      <li><strong>Add your image</strong> — click "Choose Image" or drag and drop it into the box. One image at a time.</li>
+      <li><strong>Pick a quality and format</strong> — move the slider and the new size in KB shows just under it. 80% is a safe starting point for photos.</li>
+      <li><strong>Click "Compress Image"</strong> — the image is re-saved at your chosen quality, right here in your browser.</li>
+      <li><strong>Download your image</strong> — save it at exactly the size you stopped at. To compress another photo, remove this one and add the next.</li>
     </ol>
   </section>
 
@@ -182,8 +178,8 @@
       <p>At 70–85% quality, most people cannot see any difference in normal viewing — the file is simply stored more efficiently. Very low quality settings do soften the image, which is why the slider lets you choose the balance yourself.</p>
     </div>
     <div class="faq-item">
-      <h3>How many images can I compress at once?</h3>
-      <p>As many as you like. Each image is compressed one after another, and you can download them individually or all together in one ZIP file.</p>
+      <h3>Can I compress many images together?</h3>
+      <p>No — this tool compresses one image at a time, so you can set the exact size for each photo. Compress your photos one by one, and if you then want them together in one file, combine them with our <a href="image-to-pdf.html">Image to PDF</a> tool.</p>
     </div>
     <div class="faq-item">
       <h3>Why did one of my images come out bigger?</h3>
@@ -289,7 +285,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-<script src="js/image-compressor.js?v=4"></script>
+<script src="js/image-compressor.js?v=5"></script>
 </body>
 </html>

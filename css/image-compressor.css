@@ -4,6 +4,10 @@
 .setting input[type="range"]{width:100%;accent-color:var(--primary);margin:8px 0 2px;cursor:pointer;}
 #qualityValue{color:var(--primary);}
 
+/* Slider ke just neeche chhoti si line: naya KB size (user ki simple requirement) */
+.quality-size{font-size:16px;font-weight:700;color:var(--heading);margin:6px 0 2px;}
+.quality-size .qs-new{color:var(--primary);}
+
 /* Per-file download link inside result rows */
 .file-row .file-download{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--primary);white-space:nowrap;}
 .file-row .file-download:hover{text-decoration:underline;}
