@@ -1,0 +1,39 @@
+/* ConvertZippy — Batch 5: Calculators & Unit Converters
+   Professional, larger controls and a clear, large result area.
+   Flat orange/charcoal only — no gradients. Tool area: controls only. */
+
+/* Larger, easy inputs */
+.tool-box{padding:26px;}
+.setting label{font-size:14.5px;margin-bottom:7px;}
+.setting input[type="number"],
+.setting input[type="text"],
+.setting input[type="date"],
+.setting select{width:100%;font-size:17px;padding:13px 14px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--heading);box-sizing:border-box;line-height:1.4;}
+.setting input:focus,.setting select:focus{outline:none;border-color:var(--primary);}
+.setting-row{gap:16px;margin-bottom:16px;}
+
+/* Swap row */
+.swap-row{margin:2px 0 16px;}
+.swap-row .btn-secondary{font-size:14.5px;padding:10px 20px;}
+
+/* Large, clear result area */
+.result-box{margin:18px 0 0;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:6px;padding:20px 22px;background:var(--bg);}
+.result-main{font-size:25px;font-weight:800;color:var(--heading);line-height:1.35;margin:0;}
+.result-sub{font-size:15px;color:var(--body);margin:8px 0 0;line-height:1.6;}
+.result-box .live-line{font-size:16.5px;color:var(--body);margin:0 0 9px;line-height:1.55;}
+.result-box .live-line:last-child{margin-bottom:0;}
+.result-box .live-line strong{color:var(--heading);font-size:17.5px;}
+
+/* Breakdown table (investment year-wise) */
+.breakdown-wrap{margin:18px 0 0;}
+.breakdown-wrap h3{font-size:15.5px;margin:0 0 10px;color:var(--heading);}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:14.5px;}
+.breakdown-table th,.breakdown-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;color:var(--body);}
+.breakdown-table th{background:#fff;color:var(--heading);font-weight:700;text-align:right;}
+.breakdown-table th:first-child,.breakdown-table td:first-child{text-align:left;}
+
+@media (max-width:720px){
+  .tool-box{padding:18px;}
+  .result-main{font-size:21px;}
+  .setting input[type="number"],.setting input[type="text"],.setting input[type="date"],.setting select{font-size:16px;padding:12px;}
+}

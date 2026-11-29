@@ -60,15 +60,23 @@ Har phase ke tasks ek-ek karke complete honge. Jo ho gaya uspe [x], jo baaki hai
 - [ ] Unit converters: Lbs to Kg, Kg to Lbs, Feet to Meters
 - [ ] Web Apps: Collage Maker, Color Picker
 
+## Phase 6B — Tools Batch 5: Calculators & Unit Converters (local ready — push pending approval)
+- [x] Unit Converter hub (Length, Mass, Area, Volume, Temperature, Speed, Time, Data, Number System — dropdown From/To only)
+- [x] Length, Weight, Area, Volume, Temperature, Speed, Time, Data, Number System converters
+- [x] BMI Calculator, Age Calculator, Date Calculator, Discount Calculator
+- [x] GST Calculator, Investment Calculator, Loan Calculator (EMI)
+- [x] Shared js/calc-tools.js + css/batch5.css (bade controls, bada result/breakdown area)
+- [ ] Push (user approval pending)
+
 ## Phase 7 — Content & SEO
 - [ ] Har tool page pe original guide + FAQ likhna
 - [ ] Har page ke alag Title + Meta Description
-- [ ] sitemap.xml + robots.txt
+- [x] sitemap.xml + robots.txt (Batch 4 mein local ready, 43 URLs — push pending approval)
 - [ ] Google Search Console mein site add karke sitemap submit karna
 - [ ] Internal linking: related tools + footer categories
 
 ## Phase 8 — AdSense
-- [ ] Compulsory pages: About Us, Contact Us, Privacy Policy, Terms, Disclaimer
+- [x] Compulsory pages: About Us, Contact Us, Privacy Policy, Terms, Disclaimer (Batch 4 mein local ready — push pending approval)
 - [ ] Google AdSense account + site review ke liye submit
 - [ ] ads.txt file lagana
 - [ ] Approval ke baad Phase 2 mein chhodi gayi jagahon pe ad units lagana
