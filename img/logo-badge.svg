@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ConvertZippy logo badge">
+  <title>ConvertZippy — round flat-orange badge: white file arrowing into a charcoal file</title>
+  <!-- FINAL logo concept approved by user 2026-11-29 (DESIGN.md §2):
+       round flat-orange badge, white file -> arrow -> charcoal file.
+       Flat only: no gradient, no shadow, no 3D. Bold simple shapes so it
+       stays readable as a favicon at 16px. -->
+  <circle cx="256" cy="256" r="256" fill="#E86A17"/>
+  <!-- Left file: white, folded top-right corner -->
+  <path d="M108 156 L200 156 L232 188 L232 356 L108 356 Z" fill="#FFFFFF"/>
+  <path d="M200 156 L232 188 L200 188 Z" fill="#E8E8E3"/>
+  <!-- Arrow: thick white, left file -> right file -->
+  <path d="M238 242 L266 242 L266 228 L288 256 L266 284 L266 270 L238 270 Z" fill="#FFFFFF"/>
+  <!-- Right file: charcoal, folded top-right corner -->
+  <path d="M300 156 L380 156 L412 188 L412 356 L300 356 Z" fill="#22303C"/>
+  <path d="M380 156 L412 188 L380 188 Z" fill="#10181F"/>
+</svg>
