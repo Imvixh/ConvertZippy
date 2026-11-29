@@ -89,6 +89,7 @@
 
   function fileOk(f) {
     if (!f) return false;
+    if (CFG.acceptKind === 'any') return true;
     if (CFG.acceptKind === 'video') return !f.type || f.type.indexOf('video/') === 0;
     if (CFG.acceptKind === 'audio') return !f.type || f.type.indexOf('audio/') === 0;
     if (CFG.acceptKind === 'media') return !f.type || f.type.indexOf('video/') === 0 || f.type.indexOf('audio/') === 0;

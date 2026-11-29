@@ -40,6 +40,23 @@
     });
   }
 
+
+  // FAQ accordion on tool pages only: answers stay closed until the question is tapped.
+  if (window.location.pathname.indexOf('/tools/') !== -1) {
+    document.querySelectorAll('.faq').forEach(function (faq) {
+      faq.classList.add('faq-acc');
+      faq.querySelectorAll('.faq-item').forEach(function (item) {
+        var q = item.querySelector('h3');
+        if (!q) return;
+        q.addEventListener('click', function () {
+          var wasOpen = item.classList.contains('open');
+          faq.querySelectorAll('.faq-item.open').forEach(function (o) { o.classList.remove('open'); });
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+    });
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
