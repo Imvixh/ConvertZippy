@@ -1,0 +1,18 @@
+# ConvertZippy caching — Cloudflare Pages _headers
+# Static assets: longer browser cache (no version query strings are used,
+# so keep these moderate, never immutable).
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+# Pages (HTML): browsers keep revalidating as before (no Cache-Control
+# override here, so updates show immediately). Only the Cloudflare edge
+# may serve pages for up to 1 hour.
+/*
+  CDN-Cache-Control: public, max-age=3600
