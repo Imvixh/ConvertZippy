@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/tool.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
-<link rel="stylesheet" href="../css/passport-photo.css?v=2">
+<link rel="stylesheet" href="../css/passport-photo.css?v=3">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2655641171293330" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -112,6 +112,14 @@
         },
         {
           "@type": "Question",
+          "name": "Can I change the background of my photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Set Background to Custom colour in the settings and pick any colour with the colour picker. When you click Make Photo, the original background is removed and your photo is placed on that colour instead. The background tool also runs in your browser, so your photo is still never uploaded."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is my photo uploaded to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -139,11 +147,16 @@
         <span class="nav-label">PDF Tools</span>
         <div class="nav-panel">
           <span class="nav-panel-title">PDF TOOLS</span><a href="image-to-pdf.html">Image to PDF</a>
+          <a href="jpg-to-pdf.html">JPG to PDF</a>
           <a href="pdf-to-image.html">PDF to Image</a>
+          <a href="pdf-to-jpg.html">PDF to JPG</a>
           <a href="pdf-to-word.html">PDF to Word</a>
+          <a href="word-to-pdf.html">Word to PDF</a>
           <a href="compress-pdf.html">Compress PDF</a>
+          <a href="compress-pdf-to-200kb.html">Compress PDF to 200KB</a>
           <a href="merge-pdf.html">Merge PDF</a>
           <a href="split-pdf.html">Split PDF</a>
+          <a href="rotate-pdf.html">Rotate PDF</a>
         </div>
       </div>
       <div class="nav-item">
@@ -152,12 +165,17 @@
           <span class="nav-panel-title">IMAGE TOOLS</span>
           <div class="nav-cols">
 <a href="image-compressor.html">Image Compressor</a>
+          <a href="compress-image-to-50kb.html">Compress Image to 50KB</a>
           <a href="image-resizer.html">Image Resizer</a>
+          <a href="image-converter.html">Image Converter</a>
+          <a href="image-enhancer.html">Image Enhancer</a>
           <a href="image-to-pdf.html">Image to PDF</a>
           <a href="heic-to-jpg.html">HEIC to JPG</a>
           <a href="image-to-gif.html">Image to GIF</a>
           <a href="gif-to-image.html">GIF to Image</a>
+          <a href="gif-compressor.html">GIF Compressor</a>
           <a href="crop-image.html">Crop Image</a>
+          <a href="signature-resizer.html">Signature Resizer</a>
           <a href="passport-photo-maker.html">Passport Photo Maker</a>
           </div>
         </div>
@@ -166,11 +184,14 @@
         <span class="nav-label">Video Tools</span>
         <div class="nav-panel">
           <span class="nav-panel-title">VIDEO TOOLS</span><a href="video-compressor.html">Video Compressor</a>
+          <a href="video-converter.html">Video Converter</a>
           <a href="video-to-gif.html">Video to GIF</a>
+          <a href="gif-to-video.html">GIF to Video</a>
           <a href="video-to-image.html">Video to Image</a>
           <a href="image-to-video.html">Image to Video</a>
           <a href="mp4-converter.html">MP4 Converter</a>
           <a href="mov-to-mp4.html">MOV to MP4</a>
+          <a href="video-trimmer.html">Video Trimmer</a>
         </div>
       </div>
       <div class="nav-item">
@@ -179,6 +200,8 @@
           <span class="nav-panel-title">AUDIO TOOLS</span><a href="mp3-converter.html">MP3 Converter</a>
           <a href="mp4-to-mp3.html">MP4 to MP3</a>
           <a href="video-to-mp3.html">Video to MP3</a>
+          <a href="audio-compressor.html">Audio Compressor</a>
+          <a href="audio-cutter.html">Audio Cutter</a>
         </div>
       </div>
       <div class="nav-item">
@@ -188,11 +211,17 @@
           <div class="nav-cols">
           <a href="unit-converter.html">Unit Converter</a>
           <a href="length-converter.html">Length Converter</a>
+          <a href="feet-to-meters.html">Feet to Meters</a>
           <a href="weight-converter.html">Weight Converter</a>
+          <a href="kg-to-lbs.html">Kg to Lbs</a>
+          <a href="lbs-to-kg.html">Lbs to Kg</a>
           <a href="area-converter.html">Area Converter</a>
           <a href="volume-converter.html">Volume Converter</a>
           <a href="temperature-converter.html">Temperature Converter</a>
           <a href="speed-converter.html">Speed Converter</a>
+          <a href="data-converter.html">Data Converter</a>
+          <a href="time-converter.html">Time Converter</a>
+          <a href="number-system-converter.html">Number System Converter</a>
           <a href="currency-converter.html">Currency Converter</a>
           <a href="pst-to-est.html">PST to EST</a>
           <a href="cst-to-est.html">CST to EST</a>
@@ -255,7 +284,7 @@
 
     <div class="crop-area" id="cropArea">
       <img id="cropImage" alt="Your photo — drag and zoom to position your face inside the frame">
-      <p class="crop-hint">Drag the photo to move it, and use the corners or your mouse wheel / pinch to zoom. Keep your head and shoulders inside the frame, with a little space above the head.</p>
+      <p class="crop-hint">Drag the photo to move it inside the frame. Use the Zoom slider below, your mouse wheel or pinch to zoom in and out. Keep your head and shoulders inside the frame, with a little space above the head.</p>
     </div>
 
     <div class="settings">
@@ -308,6 +337,22 @@
           <p class="setting-note">You always get exactly the copies you pick. If they do not fit on a 4×6 inch sheet, a bigger A4 sheet is used automatically — the result line tells you which sheet you got.</p>
         </div>
       </div>
+      <div class="setting-row">
+        <div class="setting">
+          <label for="zoomRange">Zoom</label>
+          <input type="range" id="zoomRange" min="0" max="100" value="0" step="1" disabled>
+        </div>
+        <div class="setting">
+          <label for="bgMode">Background</label>
+          <div class="bg-controls">
+            <select id="bgMode">
+              <option value="original" selected>Original</option>
+              <option value="custom">Custom colour</option>
+            </select>
+            <input type="color" id="bgColor" value="#ffffff" disabled>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="tool-actions">
@@ -324,6 +369,7 @@
       <li><strong>Add your photo</strong> — click "Choose Photo" or drag and drop it into the box. A front-facing photo on a plain background works best.</li>
       <li><strong>Pick your country size</strong> — the crop frame adjusts to the exact size, like 35 × 45 mm or 2 × 2 inch.</li>
       <li><strong>Adjust the crop</strong> — drag and zoom so your face sits in the middle of the frame, head and shoulders visible.</li>
+      <li><strong>Change the background (optional)</strong> — set Background to Custom colour and pick any colour you like; your photo's original background is replaced with that colour when the sheet is made. Leave it on Original to keep the background as it is.</li>
       <li><strong>Click "Make Photo" and download</strong> — you get a sheet with all your copies (4×6 inch, or A4 when more room is needed), ready to print and cut.</li>
     </ol>
   </section>
@@ -371,6 +417,10 @@
       <p>Yes. The sheet always contains exactly the number of copies you selected. If they cannot all fit on a 4×6 inch sheet at your photo size, an A4 sheet is used automatically, and the result line tells you which sheet was made.</p>
     </div>
     <div class="faq-item">
+      <h3>Can I change the background of my photo?</h3>
+      <p>Yes. Set Background to Custom colour in the settings and pick any colour with the colour picker. When you click "Make Photo", the original background is removed and your photo is placed on that colour instead. The background tool also runs in your browser, so your photo is still never uploaded.</p>
+    </div>
+    <div class="faq-item">
       <h3>Is my photo uploaded to a server?</h3>
       <p>No. Everything happens inside your browser, on your own device. Your photo never leaves your phone or computer — especially important for a personal photo like this.</p>
     </div>
@@ -408,16 +458,21 @@
       <h4>Video Converter</h4>
       <a href="mp4-converter.html">MP4 Converter</a>
       <a href="video-to-gif.html">Video to GIF</a>
+      <a href="gif-to-video.html">GIF to Video</a>
       <a href="mov-to-mp4.html">MOV to MP4</a>
       <a href="video-compressor.html">Video Compressor</a>
+      <a href="video-converter.html">Video Converter</a>
       <a href="video-to-image.html">Video to Image</a>
       <a href="image-to-video.html">Image to Video</a>
+      <a href="video-trimmer.html">Video Trimmer</a>
     </div>
     <div class="footer-col">
       <h4>Audio Converter</h4>
       <a href="mp3-converter.html">MP3 Converter</a>
       <a href="mp4-to-mp3.html">MP4 to MP3</a>
       <a href="video-to-mp3.html">Video to MP3</a>
+      <a href="audio-compressor.html">Audio Compressor</a>
+      <a href="audio-cutter.html">Audio Cutter</a>
     </div>
     <div class="footer-col">
       <h4>Image Converter</h4>
@@ -426,13 +481,26 @@
       <a href="heic-to-jpg.html">HEIC to JPG</a>
       <a href="image-to-pdf.html">Image to PDF</a>
       <a href="image-compressor.html">Image Compressor</a>
+      <a href="compress-image-to-50kb.html">Compress Image to 50KB</a>
       <a href="image-resizer.html">Image Resizer</a>
+      <a href="image-converter.html">Image Converter</a>
+      <a href="image-enhancer.html">Image Enhancer</a>
       <a href="image-to-gif.html">Image to GIF</a>
       <a href="gif-to-image.html">GIF to Image</a>
+      <a href="gif-compressor.html">GIF Compressor</a>
+      <a href="signature-resizer.html">Signature Resizer</a>
     </div>
     <div class="footer-col">
       <h4>Document &amp; Ebook</h4>
       <a href="pdf-to-word.html">PDF to Word</a>
+      <a href="compress-pdf.html">Compress PDF</a>
+      <a href="merge-pdf.html">Merge PDF</a>
+      <a href="split-pdf.html">Split PDF</a>
+      <a href="word-to-pdf.html">Word to PDF</a>
+      <a href="rotate-pdf.html">Rotate PDF</a>
+      <a href="compress-pdf-to-200kb.html">Compress PDF to 200KB</a>
+      <a href="jpg-to-pdf.html">JPG to PDF</a>
+      <a href="pdf-to-jpg.html">PDF to JPG</a>
       <a href="epub-to-pdf.html">EPUB to PDF</a>
       <a href="epub-to-mobi.html">EPUB to MOBI</a>
       <a href="document-converter.html">Document Converter</a>
@@ -450,12 +518,17 @@
       <h4>Unit Converter</h4>
       <a href="unit-converter.html">Unit Converter</a>
       <a href="length-converter.html">Length Converter</a>
+      <a href="feet-to-meters.html">Feet to Meters</a>
       <a href="weight-converter.html">Weight Converter</a>
+      <a href="kg-to-lbs.html">Kg to Lbs</a>
+      <a href="lbs-to-kg.html">Lbs to Kg</a>
       <a href="area-converter.html">Area Converter</a>
       <a href="volume-converter.html">Volume Converter</a>
       <a href="temperature-converter.html">Temperature Converter</a>
       <a href="speed-converter.html">Speed Converter</a>
       <a href="data-converter.html">Data Converter</a>
+      <a href="time-converter.html">Time Converter</a>
+      <a href="number-system-converter.html">Number System Converter</a>
     </div>
     <div class="footer-col">
       <h4>Web Apps</h4>
@@ -487,6 +560,7 @@
       <a href="../contact.html">Contact</a>
       <a href="../privacy-policy.html">Privacy Policy</a>
       <a href="../terms.html">Terms of Service</a>
+      <a href="../disclaimer.html">Disclaimer</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -497,6 +571,6 @@
 
 <script src="../js/main.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
-<script src="../js/passport-photo.js?v=2"></script>
+<script src="../js/passport-photo.js?v=3"></script>
 </body>
 </html>
